@@ -89,7 +89,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200 mb-2">
-                v1.4 • 80/80 UNIT TESTS VERIFIED
+                v1.5 • 80/80 UNIT TESTS VERIFIED
               </div>
               <h1 class="text-xl font-bold text-slate-900 tracking-tight">Sequence, Cloning & Transcriptomics Utilities</h1>
               <p class="text-xs text-slate-600 mt-1 max-w-xl">Fast, deterministic bioinformatics utilities built for daily sequence manipulation, primer verification, and publication-ready RNA-seq figures.</p>
@@ -572,7 +572,7 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
       const endGc = (end5.match(/[GC]/g) || []).length;
       const clampStatus = (endGc >= 1 && endGc <= 3) ? "Optimal (1–3 GC in 3' 5 bp)" : (endGc > 3 ? "High 3' GC (Mispriming risk)" : "Weak 3' End (No GC clamp)");
       const rcEnd = revComp(s.slice(-4));
-      const selfDimer = (s.length >= 6 && s.includes(rcEnd)) ? "Moderate 3' Self-Complementarity" : "Low / Clean";
+      const selfDimer = (s.length >= 6 && s.slice(0, -2).includes(rcEnd)) ? "Moderate 3' Self-Complementarity" : "Low / Clean";
       return { name, seq: s, len: s.length, gcPct, tm: saltAdjTm, clampStatus, selfDimer };
     }
 
