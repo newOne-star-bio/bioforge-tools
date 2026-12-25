@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioForge Labs — Free Online Bioinformatics, Genomics & RNA-Seq Tools</title>
+  <meta name="description" content="Free, fast browser-based bioinformatics workbench: Multi-FASTA cleaner, 6-frame DNA translator, PCR primer Tm checker, DESeq2 Volcano Plotter, Pairwise Alignment, and Restriction Digest tools with instant PNG/CSV/FASTA downloads." />
+  <meta name="keywords" content="bioinformatics tools online, FASTA reverse complement, DNA to protein translator, PCR primer Tm calculator, DESeq2 volcano plot generator online, pairwise sequence alignment, restriction enzyme finder" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+  <!-- TOP NAVBAR -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="openTool('home')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center font-black text-slate-950 text-lg shadow">BF</div>
+        <div>
+          <h1 class="text-base md:text-lg font-extrabold tracking-tight leading-none">BioForge <span class="text-teal-400">Labs</span></h1>
+          <p class="text-[10px] text-slate-400 font-medium">Instant Client-Side Bioinformatics Suite</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <button onclick="openTool('home')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold transition">All 8 Tools</button>
+        <button onclick="openTool('volcano')" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold transition">Volcano Plotter</button>
+        <button onclick="openTool('about')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold transition">About & Privacy</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- SIDEBAR TOOL NAVIGATION -->
+    <aside class="lg:col-span-3 space-y-2">
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-2 mb-2">Sequence & Genomics</p>
+        <div class="space-y-1" id="sidebarNav">
+          <button onclick="openTool('home')" data-nav="home" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 flex items-center justify-between">
+            <span>Dashboard (All Tools)</span><span class="text-[10px] bg-teal-600 text-white px-1.5 py-0.5 rounded">8</span>
+          </button>
+          <button onclick="openTool('fasta')" data-nav="fasta" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100">1. Multi-FASTA Analyzer</button>
+          <button onclick="openTool('translate')" data-nav="translate" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100">2. 6-Frame Translator & ORF</button>
+          <button onclick="openTool('primer')" data-nav="primer" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100">3. PCR Primer Tm & Dimer</button>
+          <button onclick="openTool('volcano')" data-nav="volcano" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100">4. DESeq2 Volcano Plotter</button>
+          <button onclick="openTool('align')" data-nav="align" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100">5. Pairwise Alignment</button>
+          <button onclick="openTool('digest')" data-nav="digest" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100">6. Restriction Digest Map</button>
+          <button onclick="openTool('labcalc')" data-nav="labcalc" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100">7. PCR Mix & Molarity Calc</button>
+          <button onclick="openTool('codon')" data-nav="codon" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100">8. Codon Usage Bias</button>
+        </div>
+      </div>
+
+      <!-- AD-READY / INFO WIDGET -->
+      <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-white p-4 rounded-2xl border border-slate-800 space-y-2">
+        <span class="text-[10px] font-extrabold uppercase bg-emerald-400 text-slate-950 px-2 py-0.5 rounded-full">100% Private & Local</span>
+        <h3 class="text-sm font-extrabold">Zero Server Upload</h3>
+        <p class="text-[11px] text-slate-300 leading-relaxed">Your FASTA sequences and RNA-seq CSV files never leave your browser. Instant processing with one-click publication exports.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="lg:col-span-9 space-y-6">
+
+      <!-- 0. HOME DASHBOARD -->
+      <section id="tool-home" class="tool-sec space-y-6">
+        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-teal-900 text-white p-6 md:p-8 rounded-2xl shadow-lg">
+          <span class="bg-teal-400 text-slate-950 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase">No Login • No Queue • Free Exports</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold mt-3">Fast Interactive Bioinformatics Workbench</h2>
+          <p class="text-sm text-slate-200 mt-2 max-w-2xl">Analyze Multi-FASTA files, design PCR primers, align sequences, simulate restriction digests, and generate 300-DPI DESeq2 Volcano plots directly in your browser.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <input type="text" id="toolSearch" oninput="filterCards()" placeholder="Search tools (e.g. FASTA, Primer, Volcano, Alignment)..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl text-slate-900 text-xs font-semibold outline-none" />
+          </div>
+        </div>
+
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div onclick="openTool('fasta')" data-tags="fasta gc content reverse complement cleaner sequence" class="tool-card cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 shadow-sm transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-extrabold bg-teal-100 text-teal-800 px-2.5 py-0.5 rounded-full">SEQUENCE</span><span class="text-xs font-bold text-teal-700">Open Tool →</span></div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">1. Multi-FASTA Analyzer & Cleaner</h3>
+            <p class="text-xs text-slate-600 mt-1">Batch clean sequences, compute GC%, AT%, molecular weight, and export Reverse / Complement FASTA files.</p>
+          </div>
+
+          <div onclick="openTool('translate')" data-tags="dna rna protein translation 6 frame orf codon" class="tool-card cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 shadow-sm transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-extrabold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">TRANSLATION</span><span class="text-xs font-bold text-teal-700">Open Tool →</span></div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">2. 6-Frame Translator & ORF Finder</h3>
+            <p class="text-xs text-slate-600 mt-1">Translate DNA/RNA across all 6 reading frames, highlight Start/Stop codons, and detect the longest ORF.</p>
+          </div>
+
+          <div onclick="openTool('primer')" data-tags="pcr primer tm melting temperature gc clamp dimer" class="tool-card cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 shadow-sm transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">PCR DESIGN</span><span class="text-xs font-bold text-teal-700">Open Tool →</span></div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">3. PCR Primer Tm & Dimer Checker</h3>
+            <p class="text-xs text-slate-600 mt-1">Calculate salt-adjusted Tm, GC clamp stability, ΔTm difference, and self-complementarity warnings.</p>
+          </div>
+
+          <div onclick="openTool('volcano')" data-tags="deseq2 rna seq volcano plot csv gene expression" class="tool-card cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 shadow-sm transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-extrabold bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">TRANSCRIPTOMICS</span><span class="text-xs font-bold text-teal-700">Open Tool →</span></div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">4. DESeq2 Interactive Volcano Plotter</h3>
+            <p class="text-xs text-slate-600 mt-1">Upload CSV/TSV differential expression results, adjust log2FC/padj sliders live, and download high-res PNG & DEG CSV.</p>
+          </div>
+
+          <div onclick="openTool('align')" data-tags="pairwise alignment needleman wunsch smith waterman blast" class="tool-card cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 shadow-sm transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-extrabold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">ALIGNMENT</span><span class="text-xs font-bold text-teal-700">Open Tool →</span></div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">5. Pairwise Sequence Alignment</h3>
+            <p class="text-xs text-slate-600 mt-1">Run Global (Needleman-Wunsch) or Local (Smith-Waterman) alignment with identity % and downloadable TXT report.</p>
+          </div>
+
+          <div onclick="openTool('digest')" data-tags="restriction enzyme digest ecori bamhi hindiii plasmid" class="tool-card cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 shadow-sm transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">CLONING</span><span class="text-xs font-bold text-teal-700">Open Tool →</span></div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">6. Restriction Enzyme Digest Simulator</h3>
+            <p class="text-xs text-slate-600 mt-1">Scan DNA for common restriction sites (EcoRI, BamHI, HindIII, NotI, etc.) and compute fragment sizes (bp).</p>
+          </div>
+
+          <div onclick="openTool('labcalc')" data-tags="molarity dilution pcr master mix calculator wet lab" class="tool-card cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 shadow-sm transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-extrabold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">WET LAB</span><span class="text-xs font-bold text-teal-700">Open Tool →</span></div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">7. PCR Master-Mix & Molarity Calculator</h3>
+            <p class="text-xs text-slate-600 mt-1">Generate multi-tube PCR reaction tables with pipetting margin, C1V1 dilutions, and dsDNA ng-to-pmol conversions.</p>
+          </div>
+
+          <div onclick="openTool('codon')" data-tags="codon usage frequency bias amino acid" class="tool-card cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-500 shadow-sm transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-extrabold bg-cyan-100 text-cyan-800 px-2.5 py-0.5 rounded-full">EVOLUTION</span><span class="text-xs font-bold text-teal-700">Open Tool →</span></div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">8. Codon Usage & Frequency Analyzer</h3>
+            <p class="text-xs text-slate-600 mt-1">Compute triplet codon counts, relative frequencies, and export full codon bias tables as CSV.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. MULTI-FASTA ANALYZER -->
+      <section id="tool-fasta" class="tool-sec hidden bg-white p-6 rounded-2xl border shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">1. Multi-FASTA Sequence Analyzer & Cleaner</h2>
+            <p class="text-xs text-slate-500">Paste single/multiple FASTA records or upload a `.fasta` / `.fa` file.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="loadFastaSample()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Load Sample</button>
+            <label class="px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-300 text-teal-800 text-xs font-bold cursor-pointer">Upload FASTA<input type="file" accept=".fa,.fasta,.txt" onchange="readFileToInput(this, 'fastaInput')" class="hidden" /></label>
+          </div>
+        </div>
+
+        <textarea id="fastaInput" rows="6" placeholder=">BRCA1_partial_exon11
+ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p-3.5 rounded-xl border mono text-xs focus:border-teal-600 outline-none"></textarea>
+
+        <div class="flex flex-wrap gap-2 items-center">
+          <select id="fastaOp" class="px-3 py-2 rounded-lg border text-xs font-bold bg-slate-50">
+            <option value="clean">Clean & Uppercase Original</option>
+            <option value="revcomp">Reverse Complement (5'→3')</option>
+            <option value="comp">Complement Only</option>
+            <option value="rev">Reverse Only</option>
+            <option value="rna">Transcribe DNA → RNA (T→U)</option>
+          </select>
+          <button onclick="runFastaTool()" class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 py-2 rounded-lg text-xs">Analyze & Transform</button>
+          <button id="dlFastaBtn" onclick="downloadText('bioforge_sequences.fasta', window._lastFastaOut)" class="hidden bg-blue-900 text-white font-bold px-4 py-2 rounded-lg text-xs">Download .FASTA</button>
+          <button id="dlFastaCsvBtn" onclick="downloadText('bioforge_fasta_stats.csv', window._lastFastaCsv)" class="hidden bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg text-xs">Download Stats .CSV</button>
+        </div>
+
+        <div id="fastaStatsTable" class="overflow-x-auto"></div>
+        <textarea id="fastaOutput" rows="6" readonly placeholder="Transformed FASTA output will appear here..." class="hidden w-full p-3.5 rounded-xl border bg-slate-900 text-emerald-300 mono text-xs"></textarea>
+      </section>
+
+      <!-- 2. 6-FRAME TRANSLATOR -->
+      <section id="tool-translate" class="tool-sec hidden bg-white p-6 rounded-2xl border shadow-sm space-y-4">
+        <div class="flex justify-between items-center border-b pb-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">2. 6-Frame DNA/RNA Translator & ORF Finder</h2>
+            <p class="text-xs text-slate-500">Standard genetic code translation across +1, +2, +3 and -1, -2, -3 frames.</p>
+          </div>
+          <button onclick="document.getElementById('transInput').value='>TP53_CDS_fragment\nATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAGGAAACATTTTCAGACCTATGGAAACTACTTCCTGAAAACAACGTTCTGTCCCCCTTGCCGTCCCAAGCAATGGATGATTTGATGCTGTCCCCGGACGATATTGAACAATGGTTCACTGAAGACCCAGGTCCAGATGAAGCTCCCAGAATGCCAGAGGCTGCTCCCCCCGTGGCCCCTGCACCAGCAGCTCCTACACCGGCGGCCCCTGCACCAGCCCCCTCCTGGCCCCTGTCATCTTCTGTCCCTTCCCAGAAAACCTACCAGGGCAGCTACGGTTTCCGTCTGGGCTTCTTGCATTCTGGGACAGCCAAGTCTGTGACTTGCACGTACTCCCCTGCCCTCAACAAGATGTTTTGCCAACTGGCCAAGACCTGCCCTGTGCAGCTGTGGGTTGATTCCACACCCCCGCCCGGCACCCGCGTCCGCGCCATGGCCATCTACAAGCAGTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAGCGATGGTCTGGCCCCTCCTCAGCATCTTATCCGAGTGGAAGGAAATTTGCGTGTGGAGTATTTGGATGACAGAAACACTTTTCGACATAGTGTGGTGGTGCCCTATGAGCCGCCTGAGGTTGGCTCTGACTGTACCACCATCCACTACAACTACATGTGTAACAGTTCCTGCATGGGCGGCATGAACCGGAGGCCCATCCTCACCATCATCACACTGGAAGACTCCAGTGGTAATCTACTGGGACGGAACAGCTTTGAGGTGCGTGTTTGTGCCTGTCCTGGGAGAGACCGGCGCACAGAGGAAGAGAATCTCCGCAAGAAAGGGGAGCCTCACCACGAGCTGCCCCCAGGGAGCACTAAGCGAGCACTGCCCAACAACACCAGCTCCTCTCCCCAGCCAAAGAAGAAACCACTGGATGGAGAATATTTCACCCTTCAGATCCGTGGGCGTGAGCGCTTCGAGATGTTCCGAGAGCTGAATGAGGCCTTGGAACTCAAGGATGCCCAGGCTGGGAAGGAGCCAGGGGGGAGCAGGGCTCACTCCAGCCACCTGAAGTCCAAAAAGGGTCAGTCTACCTCCCGCCATAAAAAACTCATGTTCAAGACAGAAGGGCCTGACTCAGACTGA'; runTranslate()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">Load TP53 Sample</button>
+        </div>
+        <textarea id="transInput" rows="4" placeholder="Paste DNA or RNA sequence here..." class="w-full p-3.5 rounded-xl border mono text-xs"></textarea>
+        <div class="flex gap-2">
+          <button onclick="runTranslate()" class="bg-teal-700 text-white font-bold px-5 py-2 rounded-lg text-xs">Translate All 6 Frames</button>
+          <button id="dlTransBtn" onclick="downloadText('bioforge_6frame_translation.txt', window._lastTransTxt)" class="hidden bg-blue-900 text-white font-bold px-4 py-2 rounded-lg text-xs">Download .TXT</button>
+        </div>
+        <div id="orfSummary" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950"></div>
+        <div id="framesOutput" class="space-y-3"></div>
+      </section>
+
+      <!-- 3. PCR PRIMER DESIGN & TM CHECKER -->
+      <section id="tool-primer" class="tool-sec hidden bg-white p-6 rounded-2xl border shadow-sm space-y-4">
+        <div class="flex justify-between items-center border-b pb-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">3. PCR Primer Tm, GC-Clamp & Self-Dimer Checker</h2>
+            <p class="text-xs text-slate-500">Evaluate Forward & Reverse primers side-by-side before ordering oligos.</p>
+          </div>
+          <button onclick="fwdPrimer.value='ATGGATTTATCTGCTCTTCGCG'; revPrimer.value='CGAAGAGCTTTCCATATTCTGC'; runPrimerTool()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">Load Sample Pair</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Forward Primer (5' → 3')</label>
+            <input type="text" id="fwdPrimer" placeholder="e.g. ATGGATTTATCTGCTCTTCGCG" class="w-full px-3.5 py-2.5 rounded-xl border mono text-xs uppercase" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Reverse Primer (5' → 3')</label>
+            <input type="text" id="revPrimer" placeholder="e.g. CGAAGAGCTTTCCATATTCTGC" class="w-full px-3.5 py-2.5 rounded-xl border mono text-xs uppercase" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1.5 text-xs">
+            <label class="font-bold">Salt [Na+] mM:</label>
+            <input type="number" id="saltConc" value="50" min="1" max="1000" class="w-20 px-2.5 py-1.5 border rounded-lg font-bold" />
+          </div>
+          <button onclick="runPrimerTool()" class="bg-teal-700 text-white font-bold px-5 py-2 rounded-lg text-xs">Analyze Primers</button>
+          <button id="dlPrimerBtn" onclick="downloadText('bioforge_primer_report.csv', window._lastPrimerCsv)" class="hidden bg-blue-900 text-white font-bold px-4 py-2 rounded-lg text-xs">Download Report .CSV</button>
+        </div>
+        <div id="primerResults" class="space-y-3"></div>
+      </section>
+
+      <!-- 4. DESEQ2 VOLCANO PLOTTER -->
+      <section id="tool-volcano" class="tool-sec hidden bg-white p-6 rounded-2xl border shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">4. Interactive DESeq2 Volcano Plotter</h2>
+            <p class="text-xs text-slate-500">CSV/TSV columns needed: <code class="bg-slate-100 px-1 rounded">gene</code>, <code class="bg-slate-100 px-1 rounded">log2FoldChange</code>, <code class="bg-slate-100 px-1 rounded">padj</code> (or pvalue).</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="loadSampleVolcano()" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold">Load Zebrafish Heart Sample</button>
+            <label class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold cursor-pointer">Upload DESeq2 CSV<input type="file" accept=".csv,.tsv,.txt" onchange="handleVolcanoUpload(this)" class="hidden" /></label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border text-xs">
+          <div>
+            <label class="font-bold flex justify-between"><span>|log2FC| Cutoff:</span><span id="fcValLabel" class="text-teal-700 font-extrabold">1.0</span></label>
+            <input type="range" id="fcSlider" min="0.2" max="4.0" step="0.1" value="1.0" oninput="fcValLabel.innerText=this.value; drawVolcano()" class="w-full mt-1" />
+          </div>
+          <div>
+            <label class="font-bold flex justify-between"><span>padj Cutoff:</span><span id="pValLabel" class="text-teal-700 font-extrabold">0.05</span></label>
+            <select id="pSlider" onchange="pValLabel.innerText=this.value; drawVolcano()" class="w-full mt-1 px-2 py-1 border rounded font-bold bg-white">
+              <option value="0.05" selected>0.05 (Standard)</option>
+              <option value="0.01">0.01 (Strict)</option>
+              <option value="0.001">0.001 (Very Strict)</option>
+              <option value="0.1">0.10 (Relaxed)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold block mb-1">Plot Title</label>
+            <input type="text" id="volcanoTitleInput" value="Differential Gene Expression (DESeq2)" oninput="drawVolcano()" class="w-full px-2.5 py-1 border rounded font-semibold bg-white" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="volcanoCounts" class="font-bold text-slate-700"></div>
+          <div class="flex gap-2">
+            <button onclick="downloadVolcanoPng()" class="bg-blue-900 text-white font-bold px-4 py-2 rounded-lg">Download 300-DPI PNG</button>
+            <button onclick="downloadSigDegsCsv()" class="bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg">Export Significant DEGs (.CSV)</button>
+          </div>
+        </div>
+
+        <div class="relative border rounded-2xl p-2 bg-white flex justify-center overflow-x-auto">
+          <canvas id="volcanoCanvas" width="760" height="460" class="max-w-full h-auto cursor-crosshair"></canvas>
+          <div id="volcanoTooltip" class="hidden absolute pointer-events-none bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg shadow-lg"></div>
+        </div>
+      </section>
+
+      <!-- 5. PAIRWISE ALIGNMENT -->
+      <section id="tool-align" class="tool-sec hidden bg-white p-6 rounded-2xl border shadow-sm space-y-4">
+        <div class="flex justify-between items-center border-b pb-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">5. Pairwise Sequence Alignment (Global & Local)</h2>
+            <p class="text-xs text-slate-500">Dynamic programming Needleman-Wunsch (Global) & Smith-Waterman (Local).</p>
+          </div>
+          <button onclick="seqA.value='GATTACAGATTACA'; seqB.value='GCATGCUATTACA'; runAlignment()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">Load Sample</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <textarea id="seqA" rows="3" placeholder="Sequence 1..." class="w-full p-3 rounded-xl border mono text-xs uppercase"></textarea>
+          <textarea id="seqB" rows="3" placeholder="Sequence 2..." class="w-full p-3 rounded-xl border mono text-xs uppercase"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center text-xs">
+          <select id="alignMode" class="px-3 py-2 rounded-lg border font-bold bg-slate-50">
+            <option value="global">Global Alignment (Needleman-Wunsch)</option>
+            <option value="local">Local Alignment (Smith-Waterman)</option>
+          </select>
+          <button onclick="runAlignment()" class="bg-teal-700 text-white font-bold px-5 py-2 rounded-lg">Align Sequences</button>
+          <button id="dlAlignBtn" onclick="downloadText('bioforge_alignment.txt', window._lastAlignTxt)" class="hidden bg-blue-900 text-white font-bold px-4 py-2 rounded-lg">Download .TXT</button>
+        </div>
+        <pre id="alignOutput" class="hidden p-4 rounded-xl bg-slate-950 text-emerald-300 mono text-xs overflow-x-auto leading-relaxed"></pre>
+      </section>
+
+      <!-- 6. RESTRICTION ENZYME DIGEST -->
+      <section id="tool-digest" class="tool-sec hidden bg-white p-6 rounded-2xl border shadow-sm space-y-4">
+        <div class="flex justify-between items-center border-b pb-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">6. Restriction Enzyme Digest & Fragment Simulator</h2>
+            <p class="text-xs text-slate-500">Find restriction cut positions and simulated DNA band sizes (bp).</p>
+          </div>
+          <button onclick="digestSeq.value='ATGGGAATTCGCTAGCTAGGATCCGCTAGCAAGCTTCGATCGATCGCGGCCGCATCGAT'; runDigest()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">Load Plasmid MCS Sample</button>
+        </div>
+        <textarea id="digestSeq" rows="4" placeholder="Paste DNA sequence..." class="w-full p-3.5 rounded-xl border mono text-xs uppercase"></textarea>
+        <div class="flex gap-2">
+          <button onclick="runDigest()" class="bg-teal-700 text-white font-bold px-5 py-2 rounded-lg text-xs">Simulate Digest</button>
+          <button id="dlDigestBtn" onclick="downloadText('bioforge_restriction_digest.csv', window._lastDigestCsv)" class="hidden bg-blue-900 text-white font-bold px-4 py-2 rounded-lg text-xs">Download .CSV</button>
+        </div>
+        <div id="digestOutput" class="overflow-x-auto"></div>
+      </section>
+
+      <!-- 7. WET-LAB PCR MIX & MOLARITY CALCULATOR -->
+      <section id="tool-labcalc" class="tool-sec hidden bg-white p-6 rounded-2xl border shadow-sm space-y-5">
+        <div class="border-b pb-3">
+          <h2 class="text-xl font-extrabold text-slate-900">7. Wet-Lab PCR Master-Mix & Dilution Calculator</h2>
+          <p class="text-xs text-slate-500">Instant reaction setup with automatic +10% pipetting dead-volume margin.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-4 rounded-xl border bg-slate-50 space-y-3 text-xs">
+            <h3 class="font-extrabold text-sm text-blue-950">PCR Master Mix Builder</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="font-bold">Number of Samples (N)</label><input type="number" id="pcrSamples" value="10" min="1" oninput="calcPcrMix()" class="w-full mt-1 px-2.5 py-1.5 border rounded bg-white font-bold" /></div>
+              <div><label class="font-bold">Reaction Volume (µL)</label><input type="number" id="pcrVol" value="25" min="5" oninput="calcPcrMix()" class="w-full mt-1 px-2.5 py-1.5 border rounded bg-white font-bold" /></div>
+            </div>
+            <div id="pcrMixTable" class="bg-white rounded-lg border p-2.5"></div>
+            <button onclick="downloadText('bioforge_pcr_mastermix.csv', window._lastPcrCsv)" class="w-full bg-teal-700 text-white font-bold py-2 rounded-lg">Download Master-Mix .CSV</button>
+          </div>
+
+          <div class="p-4 rounded-xl border bg-slate-50 space-y-3 text-xs">
+            <h3 class="font-extrabold text-sm text-blue-950">Stock Dilution (C1 × V1 = C2 × V2)</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="font-bold">Stock (C1)</label><input type="number" id="c1Val" value="100" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border rounded bg-white font-bold" /></div>
+              <div><label class="font-bold">Target (C2)</label><input type="number" id="c2Val" value="10" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border rounded bg-white font-bold" /></div>
+              <div><label class="font-bold">Final Vol (µL)</label><input type="number" id="v2Val" value="50" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border rounded bg-white font-bold" /></div>
+            </div>
+            <div id="dilutionResult" class="p-3 rounded-lg bg-blue-950 text-white font-bold"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CODON USAGE BIAS -->
+      <section id="tool-codon" class="tool-sec hidden bg-white p-6 rounded-2xl border shadow-sm space-y-4">
+        <div class="flex justify-between items-center border-b pb-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">8. Codon Usage & Frequency Bias Analyzer</h2>
+            <p class="text-xs text-slate-500">Enter a coding sequence (CDS) starting from frame 1.</p>
+          </div>
+          <button onclick="codonSeq.value='ATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAGGAAACATTTTCAGACCTATGGAAACTACTTCCTGAAAACAACGTTCTGTCCCCCTTGCCGTCCCAAGCAATGGATGATTTGATGCTGTCCCCGGACGATATTGAACAATGGTTCACTGAAGACCCAGGTCCAGATGAAGCTCCCAGAATGCCAGAGGCTGCTCCCCCCGTGGCCCCTGCACCAGCAGCTCCTACACCGGCGGCCCCTGCACCAGCCCCCTCCTGGCCCCTGTCATCTTCTGTCCCTTCCCAGAAAACCTACCAGGGCAGCTACGGTTTCCGTCTGGGCTTCTTGCATTCTGGGACAGCCAAGTCTGTGACTTGCACGTACTCCCCTGCCCTCAACAAGATGTTTTGCCAACTGGCCAAGACCTGCCCTGTGCAGCTGTGGGTTGATTCCACACCCCCGCCCGGCACCCGCGTCCGCGCCATGGCCATCTACAAGCAGTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAGCGATGGTCTGGCCCCTCCTCAGCATCTTATCCGAGTGGAAGGAAATTTGCGTGTGGAGTATTTGGATGACAGAAACACTTTTCGACATAGTGTGGTGGTGCCCTATGAGCCGCCTGAGGTTGGCTCTGACTGTACCACCATCCACTACAACTACATGTGTAACAGTTCCTGCATGGGCGGCATGAACCGGAGGCCCATCCTCACCATCATCACACTGGAAGACTCCAGTGGTAATCTACTGGGACGGAACAGCTTTGAGGTGCGTGTTTGTGCCTGTCCTGGGAGAGACCGGCGCACAGAGGAAGAGAATCTCCGCAAGAAAGGGGAGCCTCACCACGAGCTGCCCCCAGGGAGCACTAAGCGAGCACTGCCCAACAACACCAGCTCCTCTCCCCAGCCAAAGAAGAAACCACTGGATGGAGAATATTTCACCCTTCAGATCCGTGGGCGTGAGCGCTTCGAGATGTTCCGAGAGCTGAATGAGGCCTTGGAACTCAAGGATGCCCAGGCTGGGAAGGAGCCAGGGGGGAGCAGGGCTCACTCCAGCCACCTGAAGTCCAAAAAGGGTCAGTCTACCTCCCGCCATAAAAAACTCATGTTCAAGACAGAAGGGCCTGACTCAGACTGA'; runCodonTool()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">Load Sample CDS</button>
+        </div>
+        <textarea id="codonSeq" rows="4" placeholder="Paste coding DNA sequence (multiples of 3 bp)..." class="w-full p-3.5 rounded-xl border mono text-xs uppercase"></textarea>
+        <div class="flex gap-2">
+          <button onclick="runCodonTool()" class="bg-teal-700 text-white font-bold px-5 py-2 rounded-lg text-xs">Compute Codon Bias</button>
+          <button id="dlCodonBtn" onclick="downloadText('bioforge_codon_usage.csv', window._lastCodonCsv)" class="hidden bg-blue-900 text-white font-bold px-4 py-2 rounded-lg text-xs">Download .CSV</button>
+        </div>
+        <div id="codonOutput" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2"></div>
+      </section>
+
+      <!-- ABOUT & PRIVACY (ADSENSE COMPLIANCE PAGE) -->
+      <section id="tool-about" class="tool-sec hidden bg-white p-6 md:p-8 rounded-2xl border shadow-sm space-y-4 text-xs leading-relaxed text-slate-700">
+        <h2 class="text-xl font-extrabold text-slate-900">About BioForge Labs & Privacy Policy</h2>
+        <p><b>BioForge Labs</b> is an educational and research-focused bioinformatics web suite built to provide fast, zero-installation sequence analysis, molecular cloning, and differential gene expression visualization utilities for students and life-science researchers worldwide.</p>
+        <h3 class="text-sm font-extrabold text-slate-900 pt-2">Data Privacy & Client-Side Security</h3>
+        <p>All sequence transformations, alignments, primer thermodynamics, and RNA-seq CSV plots run <b>100% locally inside your web browser</b> using JavaScript and HTML5 Canvas. No biological sequences, proprietary gene lists, or uploaded CSV files are ever transmitted to or stored on external servers.</p>
+        <h3 class="text-sm font-extrabold text-slate-900 pt-2">Contact & Scientific Feedback</h3>
+        <p>Developed & maintained by <b>Ahmed Faraz</b> (Bioinformatics Researcher, Islamabad, Pakistan). For tool requests, bug reports, or academic collaborations, contact via GitHub (<a href="https://github.com/newOne-star-bio" target="_blank" class="text-teal-700 font-bold underline">github.com/newOne-star-bio</a>).</p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="bg-slate-950 text-slate-400 text-xs py-5 border-t border-slate-800 mt-8">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p>© 2026 <b class="text-white">BioForge Labs</b> — Free Browser-Based Bioinformatics Suite</p>
+      <div class="flex gap-4">
+        <button onclick="openTool('home')" class="hover:text-white">Tools</button>
+        <button onclick="openTool('about')" class="hover:text-white">Privacy Policy</button>
+        <button onclick="openTool('about')" class="hover:text-white">About</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CODON_TABLE = {
+      TTT:'F',TTC:'F',TTA:'L',TTG:'L',TCT:'S',TCC:'S',TCA:'S',TCG:'S',TAT:'Y',TAC:'Y',TAA:'*',TAG:'*',TGT:'C',TGC:'C',TGA:'*',TGG:'W',
+      CTT:'L',CTC:'L',CTA:'L',CTG:'L',CCT:'P',CCC:'P',CCA:'P',CCG:'P',CAT:'H',CAC:'H',CAA:'Q',CAG:'Q',CGT:'R',CGC:'R',CGA:'R',CGG:'R',
+      ATT:'I',ATC:'I',ATA:'I',ATG:'M',ACT:'T',ACC:'T',ACA:'T',ACG:'T',AAT:'N',AAC:'N',AAA:'K',AAG:'K',AGT:'S',AGC:'S',AGA:'R',AGG:'R',
+      GTT:'V',GTC:'V',GTA:'V',GTG:'V',GCT:'A',GCC:'A',GCA:'A',GCG:'A',GAT:'D',GAC:'D',GAA:'E',GAG:'E',GGT:'G',GGC:'G',GGA:'G',GGG:'G'
+    };
+
+    function openTool(id) {
+      document.querySelectorAll('.tool-sec').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tool-${id}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.className = b.dataset.nav === id
+          ? "nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 flex items-center justify-between"
+          : "nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between";
+      });
+      if (id === 'volcano' && !window._volcanoData) loadSampleVolcano();
+      if (id === 'labcalc') { calcPcrMix(); calcDilution(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterCards() {
+      const q = toolSearch.value.toLowerCase().trim();
+      document.querySelectorAll('.tool-card').forEach(c => {
+        const match = c.innerText.toLowerCase().includes(q) || c.dataset.tags.includes(q);
+        c.classList.toggle('hidden', !match);
+      });
+    }
+
+    function readFileToInput(inp, targetId) {
+      const f = inp.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { document.getElementById(targetId).value = r.result; };
+      r.readAsText(f);
+    }
+
+    function downloadText(filename, content) {
+      if (!content) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+      a.download = filename;
+      a.click();
+    }
+
+    function parseFasta(raw) {
+      const lines = raw.trim().split(/\r?\n/);
+      const recs = [];
+      let cur = { header: "Sequence_1", seq: "" };
+      for (const l of lines) {
+        const t = l.trim();
+        if (!t) continue;
+        if (t.startsWith('>')) {
+          if (cur.seq) recs.push(cur);
+          cur = { header: t.slice(1).trim() || `Seq_${recs.length+1}`, seq: "" };
+        } else {
+          cur.seq += t.replace(/[^A-Za-z]/g, '').toUpperCase();
+        }
+      }
+      if (cur.seq) recs.push(cur);
+      return recs;
+    }
+
+    function revComp(seq) {
+      const map = { A:'T', T:'A', U:'A', G:'C', C:'G', N:'N' };
+      return seq.split('').reverse().map(b => map[b] || 'N').join('');
+    }
+
+    // 1. MULTI-FASTA TOOL
+    function loadFastaSample() {
+      fastaInput.value = ">Homo_sapiens_BRCA1_exon11\nATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAAATCTTAGAGTGTCCCATCTGTCTGGAGTTGATCAAGGAACCTGTCTCCACAAAGTGTGACCACATATTTTGCAAATTTTGCATGCTGAAACTTCTCAACCAGAAGAAAGGGCCTTCACAGTGTCCTTTATGTAAGAATGATATAACCAAAAGGAGCCTACAAGAAAGTACGAGATTTAGTCAACTTGTTGAAGAGCTATTGAAAATCATTTGTGCTTTTCAGCTTGACACAGGTTTGGAGTATGCAAACAGCTATAATTTTGCAAAAAAGGAAAATAACTCTCCTGAACATCTAAAAGATGAAGTTTCTATCATCCAAAGTATGGGCTACAGAAACCGTGCCAAAAGACTTCTACAGAGTGAACCCGAAAATCCTTCCTTGGAAACCAGTCTCAGTGTCCAACTCTCTAACCTTGGAACTGTGAGAACTCTGAGGACAAAGCAGCGGATACAACCTCAAAAGACGTCTGTCTACATTGAATTGGGATCTGATTCTTCTGAAGATACCGTTAATAAGGCAACTTATTGCAGTGTGGGAGATCAAGAATTGTTACAAATCACCCCTCAAGGAACCAGGGATGAAATCAGTTTGGATTCTGCAAAAAAGGCTGCTTGTGAATTTTCTGAGACGGATGTAACAAATACTGAACATCATCAACCCAGTAATAATGATTTGAACACCACTGAGAAGCGTGCAGCTGAGAGGCATCCAGAAAAGTATCAGGGTAGTTCTGTTTCAAACTTGCATGTGGAGCCATGTGGCACAAATACTCATGCCAGCTCATTACAGCATGAGAACAGCAGTTTATTACTCACTAAAGACAGAATGAATGTAGAAAAGGCTGAATTCTGTAATAAAAGCAAACAGCCTGGCTTAGCAAGGAGCCAACATAACAGATGGGCTGGAAGTAAGGAAACATGTAATGATAGGCGGACTCCCAGCACAGAAAAAAAGGTAGATCTGAATGCTGATCCCCTGTGTGAGAGAAAAGAATGGAATAAGCAGAAACTGCCATGCTCAGAGAATCCTAGAGATACTGAAGATGTTCCTTGGATAACACTAAATAGCAGCATTCAGAAAGTTAATGAGTGGTTTTCCAGAAGTGATGAACTGTTAGGTTCTGATGACTCACATGATGGGGAGTCTGAATCAAATGCCAAAGTAGCTGATGTATTGGACGTTCTAAATGAGGTAGATGAATATTCTGGTTCTTCAGAGAAAATAGACTTACTGGCCAGTGATCCTCATGAGGCTTTAATATGTAAAAGTGAAAGAGTTCACTCCAAATCAGTAGAGAGTAATATTGAAGACAAAATATTTGGGAAAACCTATCGGAAGAAGGCAAGCCTCCCCAACTTAAGCCATGTAACTGAAAATCTAATTATAGGAGCATTTGTTACTGAGCCACAGATAATACAAGAGCGTCCCCTCACAAATAAATTAAAGCGTAAAAGGAGACCTACATCAGGCCTTCATCCTGAGGATTTTATCAAGAAAGCAGATTTGGCAGTTCAAAAGACTCCTGAAATGATAAATCAGGGAACTAACCAAACGGAGCAGAATGGTCAAGTGATGAATATTACTAATAGTGGTCATGAGAATAAAACAAAAGGTGATTCTATTCAGAATGAGAAAAATCCTAACCCAATAGAATCACTCGAAAAAGAATCTGCTTTCAAAACGAAAGCTGAACCTATAAGCAGCAGTATAAGCAATATGGAACTCGAATTAAATATCCACAATTCAAAAGCACCTAAAAAGAATAGGCTGAGGAGGAAGTCTTCTACCAGGCATATTCATGCGCTTGAACTAGTAGTCAGTAGAAATCTAAGCCCACCTAATTGTACTGAATTGCAAATTGATAGTTGTTCTAGCAGTGAAGAGATAAAGAAAAAAAAGTACAACCAAATGCCAGTCAGGCACAGCAGAAACCTACAACTCATGGAAGGTAAAGAACCTGCAACTGGAGCCAAGAAGAGTAACAAGCCAAATGAACAGACAAGTAAAAGACATGACAGCGATACTTTCCCAGAGCTGAAGTTAACAAATGCACCTGGTTCTTTTACTAAGTGTTCAAATACCAGTGAACTTAAAGAATTTGTCAATCCTAGCCTTCCAAGAGAAGAAAAAGAAGAGAAACTAGAAACAGTTAAAGTGTCTAATAATGCTGAAGACCCCAAAGATCTCATGTTAAGTGGAGAAAGGGTTTTGCAAACTGAAAGATCTGTAGAGAGTAGCAGTATTTCATTGGTACCTGGTACTGATTATGGCACTCAGGAAAGTATCTCGTTACTGGAAGTTAGCACTCTAGGGAAGGCAAAAACAGAACCAAATAAATGTGTGAGTCAGTGTGCAGCATTTGAAAACCCCAAGGGACTAATTCATGGTTGTTCCAAAGATAATAGAAATGACACAGAAGGCTTTAAGTATCCATTGGGACATGAAGTTAACCACAGTCGGGAAACAAGCATAGAAATGGAAGAAAGTGAACTTGATGCTCAGTATTTGCAGAATACATTCAAGGTTTCAAAGCGCCAGTCATTTGCTCCGTTTTCAAATCCAGGAAATGCAGAAGAGGAATGTGCAACATTCTCTGCCCACTCTGGGTCCTTAAAGAAACAAAGTCCAAAAGTCACTTTTGAATGTGAACAAAAGGAAGAAAATCAAGGAAAGAATGAGTCTAATATCAAGCCTGTACAGACAGTTAATATCACTGCAGGCTTTCCTGTGGTTGGTCAGAAAGATAAGCCAGTTGATAATGCCAAATGTAGTATCAAAGGAGGCTCTAGGTTTTGTCTATCATCTCAGTTCAGAGGCAACGAAACTGGACTCATTACTCCAAATAAACATGGACTTTTACAAAACCCATATCGTATACCACCACTTTTTCCCATCAAGTCATTTGTTAAAACTAAATGTAAGAAAAATCTGCTAGAGGAAAACTTTGAGGAACATTCAATGTCACCTGAAAGAGAAATGGGAAATGAGAACATTCCAAGTACAGTGAGCACAATTAGCCGTAATAACATTAGAGAAAATGTTTTTAAAGAAGCCAGCTCAAGCAATATTAATGAAGTAGGTTCCAGTACTAATGAAGTGGGCTCCAGTATTAATGAAATAGGTTCCAGTGATGAAAACATTCAAGCAGAACTAGGTAGAAACAGAGGGCCAAAATTGAATGCTATGCTTAGATTAGGGGTTTTGCAACCTGAGGTCTATAAACAAAGTCTTCCTGGAAGTAATTGTAAGCATCCTGAAATAAAAAAGCAAGAATATGAAGAAGTAGTTCAGACTGTTAATACAGATTTCTCTCCATATCTGATTTCAGATAACTTAGAACAGCCTATGGGAAGTAGTCATGCATCTCAGGTTTGTTCTGAGACACCTGATGACCTGTTAGATGATGGTGAAATAAAGGAAGATACTAGTTTTGCTGAAAATGACATTAAGGAAAGTTCTGCTGTTTTTAGCAAAAGCGTCCAGAAAGGAGAGCTTAGCAGGAGTCCTAGCCCTTTCACCCATACACATTTGGCTCAGGGTTACCGAAGAGGGGCCAAGAAATTAGAGTCCTCAGAAGAGAACTTATCTAGTGAGGATGAAGAGCTTCCCTGCTTCCAACACTTGTTATTTGGTAAAGTAAACAATATACCTTCTCAGTCTACTAGGCATAGCACCGTTGCTACCGAGTGTCTGTCTAAGAACACAGAGGAGAATTTATTATCATTGAAGAATAGCTTAAATGACTGCAGTAACCAGGTAATATTGGCAAAGGCATCTCAGGAACATCACCTTAGTGAGGAAACAAAATGTTCTGCTAGCTTGTTTTCTTCACAGTGCAGTGAATTGGAAGACTTGACTGCAAATACAAACACCCAGGATCCTTTCTTGATTGGTTCTTCCAAACAAATGAGGCATCAGTCTGAAAGCCAGGGAGTTGGTCTGAGTGACAAGGAATTGGTTTCAGATGATGAAGAAAGAGGAACGGGCTTGGAAGAAAATAATCAAGAAGAGCAAAGCATGGATTCAAACTTAGGTGAAGCAGCATCTGGGTGTGAGAGTGAAACAAGCGTCTCTGAAGACTGCTCAGGGCTATCCTCTCAGAGTGACATTTTAACCACTCAGCAGAGGGATACCATGCAACATAACCTGATAAAGCTCCAGCAGGAAATGGCTGAACTAGAAGCTGTGTTAGAACAGCATGGGAGCCAGCCTTCTAACAGCTACCCTTCCATCATAAGTGACTCTTCTGCCCTTGAGGACCTGCGAAATCCAGAACAAAGCACATCAGAAAAAGCAGTATTAACTTCACAGAAAAGTAGTGAATACCCTATAAGCCAGAATCCAGAAGGCCTTTCTGCTGACAAGTTTGAGGTGTCTGCAGATAGTTCTACCAGTAAAAATAAAGAACCAGGAGTGGAAAGGTCATCCCCTTCTAAATGCCCATCATTAGATGATAGGTGGTACATGCACAGTTGCTCTGGGAGTCTTCAGAATAGAAACTACCCATCTCAAGAGGAGCTCATTAAGGTTGTTGATGTGGAGGAGCAACAGCTGGAAGAGTCTGGGCCACACGATTTGACGGAAACATCTTACTTGCCAAGGCAAGATCTAGAGGGAACCCCTTACCTGGAATCTGGAATCAGCCTCTTCTCTGATGACCCTGAATCTGATCCTTCTGAAGACAGAGCCCCAGAGTCAGCTCGTGTTGGCAACATACCATCTTCAACCTCTGCATTGAAAGTTCCCCAATTGAAAGTTGCAGAATCTGCCCAGAGTCCAGCTGCTGCTCATACTACTGATACTGCTGGGTATAATGCAATGGAAGAAAGTGTGAGCAGGGAGAAGCCAGAATTGACAGCTTCAACAGAAAGGGTCAACAAAAGAATGTCCATGGTGGTGTCTGGCCTGACCCCAGAAGAATTTATGCTCGTGTACAAGTTTGCCAGAAAACACCACATCACTTTAACTAATCTAATTACTGAAGAGACTACTCATGTTGTTATGAAAACAGATGCTGAGTTTGTGTGTGAACGGACACTGAAATATTTTCTAGGAATTGCGGGAGGAAAATGGGTAGTTAGCTATTTCTGGGTGACCCAGTCTATTAAAGAAAGAAAAATGCTGAATGAGCATGATTTTGAAGTCAGAGGAGATGTGGTCAATGGAAGAAACCACCAAGGTCCAAAGCGAGCAAGAGAATCCCAGGACAGAAAGATCTTCAGGGGGCTAGAAATCTGTTGCTATGGGCCCTTCACCAACATGCCCACAGATCAACTGGAATGGATGGTACAGCTGTGTGGTGCTTCTGTGGTGAAGGAGCTTTCATCATTCACCCTTGGCACAGGTGTCCACCCAATTGTGGTTGTGCAGCCAGATGCCTGGACAGAGGACAATGGCTTCCATGCAATTGGGCAGATGTGTGAGGCACCTGTGGTGACCCGAGAGTGGGTGTTGGACAGTGTAGCACTCTACCAGTGCCAGGAGCTGGACACCTACCTGATACCCCAGATCCCCCACAGCCACTACTGA\n>Danio_rerio_gata4_sample\nATGTATCAGAGCTTGGCCATGGCCGCCAACCACGGCCCGCCCCCGCCCGGAGCCTACGAAGCGGGCGGCCCCGGCGCCTTCATGCACAGCGCGGGCGCCGCCTCCTCGCCCGTCTACGTGCCCACGCCGCGGGTGCCGTCCTCCGTGCTGGGCCTGTCCTACCTGCAGGGCGGAGGCGCGGGCTCTGCGTCCGGAGGCGCCTCGGGCGGCAGCTCCGGCGGGGCCGCGTCCGGTGCGGGGCCCGGGACCCAGCAGGGCAGCCCGGGATGGAGCCAGGCGGGAGCCGACGGAGCCGCTTACACCCCGCCGCCGGTGTCGCCGCGCTTCTCCTTCCCGGGGACCACCGGGTCCCTGGCGGCCGCCGCCGCCGCTGCCGCGGCCCGGGAAGCTGCGGCCTACAGCAGCGGCGGCGGAGCGGCGGGTGCGGGCCTGGCGGGCCGCGAGCAGTACGGGCGCGCCGGCTTCGCGGGCTCCTACTCCAGCCCCTACCCGGCTTACATGGCCGACGTGGGCGCGTCCTGGGCCGCAGCCGCCGCCGCCTCCGCCGGCCCCTTCGACAGCCCGGTCCTGCACAGCCTGCCCGGCCGGGCCAACCCGGCCGCCCGACACCCCAATCTCGATATGTTTGACGACTTCTCAGAAGGCAGAGAGTGTGTCAACTGTGGGGCTATGTCCACCCCGCTCTGGAGGCGAGATGGGACGGGTCATTATCTGTGCAACGCCTGCGGCCTCTACCACAAGATGAACGGCATCAACCGGCCGCTCATCAAGCCTCAGCGCCGGCTGTCCGCCTCCCGCCGAGTGGGCCTCTCCTGTGCCAACTGCCAGACCACCACCACCACGCTGTGGCGCCGCAATGCGGAGGGCGAGCCTGTGTGCAATGCCTGCGGCCTCTACATGAAGCTCCACGGGGTCCCCAGGCCTCTTGCAATGCGGAAAGAGGGGATCCAAACCAGAAAACGGAAGCCCAAGAACCTGAATAAATCTAAGACACCAGCAGCTCCTTCAGGCAGTGAGAGCCTTCCTCCCGCCAGCGGTGCTTCCAGCAACTCCAGCAACGCCACCACCAGCAGCAGCGAGGAGATGCGTCCCATCAAGACGGAGCCTGGCCTGTCATCTCACTACGGGCACAGCAGCTCCGTGTCCCAGACGTTCTCAGTCAGTGCGATGTCTGGCCATGGGCCCTCCATCCACCCTGTGCTCTCGGCCCTGAAGCTCTCCCCACAAGGCTATGCGTCTCCCGTCA";
+    }
+
+    function runFastaTool() {
+      const recs = parseFasta(fastaInput.value);
+      if (!recs.length) return alert("Please enter valid FASTA sequence!");
+      const op = fastaOp.value;
+      let outFasta = "", csv = "Header,Length_bp,GC_Percent,AT_Percent,MW_kDa\n";
+      let html = `<table class="w-full text-xs border rounded-xl overflow-hidden"><thead class="bg-slate-900 text-white"><tr><th class="p-2.5 text-left">Header</th><th class="p-2.5">Length (bp)</th><th class="p-2.5">GC %</th><th class="p-2.5">AT %</th><th class="p-2.5">dsDNA MW (kDa)</th></tr></thead><tbody>`;
+      for (const r of recs) {
+        const s = r.seq;
+        const gc = (s.match(/[GC]/g) || []).length;
+        const at = (s.match(/[AT]/g) || []).length;
+        const gcPct = ((gc / s.length) * 100).toFixed(2);
+        const atPct = ((at / s.length) * 100).toFixed(2);
+        const mw = ((s.length * 617.96 + 36.04) / 1000).toFixed(2);
+        html += `<tr class="border-b hover:bg-slate-50"><td class="p-2.5 font-bold text-blue-950">${r.header}</td><td class="p-2.5 text-center font-mono">${s.length}</td><td class="p-2.5 text-center font-bold text-teal-700">${gcPct}%</td><td class="p-2.5 text-center">${atPct}%</td><td class="p-2.5 text-center">${mw}</td></tr>`;
+        csv += `"${r.header}",${s.length},${gcPct},${atPct},${mw}\n`;
+        let trans = s;
+        if (op === 'revcomp') trans = revComp(s);
+        else if (op === 'comp') trans = s.split('').map(b => ({A:'T',T:'A',G:'C',C:'G'}[b]||'N')).join('');
+        else if (op === 'rev') trans = s.split('').reverse().join('');
+        else if (op === 'rna') trans = s.replace(/T/g, 'U');
+        outFasta += `>${r.header}_${op}\n${trans.match(/.{1,70}/g).join('\n')}\n`;
+      }
+      html += `</tbody></table>`;
+      fastaStatsTable.innerHTML = html;
+      fastaOutput.value = outFasta.trim();
+      fastaOutput.classList.remove('hidden');
+      dlFastaBtn.classList.remove('hidden');
+      dlFastaCsvBtn.classList.remove('hidden');
+      window._lastFastaOut = outFasta.trim();
+      window._lastFastaCsv = csv;
+    }
+
+    // 2. 6-FRAME TRANSLATOR
+    function translateSeq(dna) {
+      let aa = "";
+      for (let i = 0; i + 3 <= dna.length; i += 3) {
+        aa += CODON_TABLE[dna.slice(i, i + 3)] || 'X';
+      }
+      return aa;
+    }
+
+    function runTranslate() {
+      const recs = parseFasta(transInput.value);
+      if (!recs.length) return alert("Enter DNA/RNA sequence!");
+      const dna = recs[0].seq.replace(/U/g, 'T');
+      const rc = revComp(dna);
+      const frames = [
+        { label: "5'→3' Frame +1", aa: translateSeq(dna.slice(0)) },
+        { label: "5'→3' Frame +2", aa: translateSeq(dna.slice(1)) },
+        { label: "5'→3' Frame +3", aa: translateSeq(dna.slice(2)) },
+        { label: "3'→5' Frame -1", aa: translateSeq(rc.slice(0)) },
+        { label: "3'→5' Frame -2", aa: translateSeq(rc.slice(1)) },
+        { label: "3'→5' Frame -3", aa: translateSeq(rc.slice(2)) }
+      ];
+      let bestOrf = "", bestFrame = "", txtOut = "";
+      framesOutput.innerHTML = frames.map(f => {
+        const matches = f.aa.match(/M[^*]*(?=\*|$)/g) || [];
+        for (const m of matches) { if (m.length > bestOrf.length) { bestOrf = m; bestFrame = f.label; } }
+        txtOut += `>${f.label}\n${f.aa}\n\n`;
+        const colored = f.aa.replace(/M/g, '<span class="bg-emerald-500 text-slate-950 font-black px-0.5 rounded">M</span>').replace(/\*/g, '<span class="bg-rose-500 text-white font-black px-0.5 rounded">*</span>');
+        return `<div class="p-3 rounded-xl border bg-slate-950 text-slate-200"><div class="text-[11px] font-bold text-teal-400 mb-1">${f.label} (${f.aa.length} aa)</div><div class="mono text-xs break-all leading-relaxed">${colored}</div></div>`;
+      }).join('');
+      orfSummary.classList.remove('hidden');
+      orfSummary.innerHTML = bestOrf
+        ? `<b>Longest Open Reading Frame (ORF):</b> ${bestOrf.length} amino acids (${bestOrf.length * 3} bp) in <b>${bestFrame}</b><br><span class="mono text-[11px] break-all text-slate-700 mt-1 block">${bestOrf}*</span>`
+        : "No Start (M) codon detected in any frame.";
+      dlTransBtn.classList.remove('hidden');
+      window._lastTransTxt = txtOut;
+    }
+
+    // 3. PRIMER TM & DIMER CHECKER
+    function analyzeOnePrimer(name, raw, saltMm) {
+      const s = raw.replace(/[^ATGCatgc]/g, '').toUpperCase();
+      if (!s) return null;
+      const gc = (s.match(/[GC]/g) || []).length;
+      const at = s.length - gc;
+      const gcPct = ((gc / s.length) * 100).toFixed(1);
+      const basicTm = s.length < 14 ? (at * 2 + gc * 4) : (64.9 + 41 * (gc - 16.4) / s.length);
+      const saltAdjTm = (basicTm + 16.6 * Math.log10(saltMm / 1000) + 16.6 * Math.log10(20)).toFixed(1);
+      const end5 = s.slice(-5);
+      const endGc = (end5.match(/[GC]/g) || []).length;
+      const clampStatus = (endGc >= 1 && endGc <= 3) ? "Optimal (1–3 GC in last 5 bp)" : (endGc > 3 ? "Warning: High 3' GC (Mispriming risk)" : "Weak 3' End (No GC clamp)");
+      const rcEnd = revComp(s.slice(-4));
+      const selfDimer = s.includes(rcEnd) ? "Moderate 3' Self-Complementarity" : "Low / Clean";
+      return { name, seq: s, len: s.length, gcPct, tm: Number(saltAdjTm), clampStatus, selfDimer };
+    }
+
+    function runPrimerTool() {
+      const salt = Number(saltConc.value) || 50;
+      const f = analyzeOnePrimer("Forward Primer", fwdPrimer.value, salt);
+      const r = analyzeOnePrimer("Reverse Primer", revPrimer.value, salt);
+      if (!f && !r) return alert("Enter at least one primer sequence!");
+      const list = [f, r].filter(Boolean);
+      let csv = "Primer,Sequence,Length_bp,GC_Percent,Salt_Adjusted_Tm_C,GC_Clamp,Self_Dimer\n";
+      let html = list.map(p => {
+        csv += `${p.name},${p.seq},${p.len},${p.gcPct},${p.tm},"${p.clampStatus}","${p.selfDimer}"\n`;
+        return `<div class="p-4 rounded-xl border bg-slate-50 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+          <div class="col-span-2 sm:col-span-2"><b class="text-blue-950">${p.name}</b><p class="mono text-[11px] text-teal-800 break-all mt-0.5">${p.seq}</p></div>
+          <div><span class="text-slate-500 block">Length / GC%</span><b>${p.len} bp / ${p.gcPct}%</b></div>
+          <div><span class="text-slate-500 block">Annealing Tm</span><b class="text-base text-teal-700">${p.tm} °C</b></div>
+          <div><span class="text-slate-500 block">3' Clamp & Dimer</span><span class="font-semibold text-[11px]">${p.clampStatus}<br>${p.selfDimer}</span></div>
+        </div>`;
+      }).join('');
+      if (f && r) {
+        const diff = Math.abs(f.tm - r.tm).toFixed(1);
+        const recTa = (Math.min(f.tm, r.tm) - 3).toFixed(1);
+        html += `<div class="p-3 rounded-xl ${diff <= 3 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'} border text-xs font-bold">
+          Tm Difference (ΔTm): ${diff} °C ${diff <= 3 ? '(Ideal Pair!)' : '(Warning: ΔTm > 3°C)'} • Recommended PCR Annealing Temp (Ta): ~${recTa} °C
+        </div>`;
+      }
+      primerResults.innerHTML = html;
+      dlPrimerBtn.classList.remove('hidden');
+      window._lastPrimerCsv = csv;
+    }
+
+    // 4. VOLCANO PLOTTER
+    function loadSampleVolcano() {
+      const genes = [
+        ["ccnb1",2.8,1e-12],["cdk1",2.4,3e-10],["plk1",3.1,2e-14],["aurkb",2.2,5e-9],["mki67",2.6,1e-11],["top2a",2.9,4e-13],
+        ["gata4",1.9,2e-7],["nkx2-5",1.7,8e-6],["vegfaa",2.1,1e-8],["cxcl12a",2.5,6e-10],["fn1a",1.8,3e-6],["aldh1a2",2.3,9e-9],
+        ["cox4i1",-2.1,4e-9],["ndufs1",-1.9,2e-7],["atp5f1a",-2.4,1e-10],["sdhb",-1.8,5e-6],["cpt1b",-2.6,3e-11],["acadm",-2.2,7e-9],
+        ["mb",-2.9,1e-13],["ckmt2",-2.5,2e-10],["ppargc1a",-2.0,9e-8],["ucp2",-1.6,4e-5],["gapdh",0.3,0.42],["actb",-0.2,0.61],
+        ["eef1a1",0.1,0.78],["rpl13a",-0.4,0.31],["tuba1b",0.6,0.12],["hsp90ab1",-0.5,0.22],["calm1a",0.8,0.08],["sod1",-0.7,0.09]
+      ];
+      window._volcanoData = genes.map(([gene, lfc, padj]) => ({ gene, lfc, padj }));
+      drawVolcano();
+    }
+
+    function handleVolcanoUpload(inp) {
+      const f = inp.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const sep = r.result.includes('\t') ? '\t' : ',';
+        const lines = r.result.trim().split(/\r?\n/);
+        const hdr = lines[0].split(sep).map(h => h.replace(/"/g,'').trim().toLowerCase());
+        const gIdx = hdr.findIndex(h => h.includes('gene') || h.includes('symbol') || h === '' || h === 'id');
+        const fcIdx = hdr.findIndex(h => h.includes('log2') || h.includes('lfc'));
+        const pIdx = hdr.findIndex(h => h.includes('padj') || h.includes('fdr') || h.includes('pval'));
+        if (fcIdx === -1 || pIdx === -1) return alert("CSV must have log2FoldChange and padj/pvalue columns!");
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(sep).map(c => c.replace(/"/g,'').trim());
+          const lfc = parseFloat(cols[fcIdx]), padj = parseFloat(cols[pIdx]);
+          if (!isNaN(lfc) && !isNaN(padj) && padj > 0) {
+            parsed.push({ gene: cols[gIdx >= 0 ? gIdx : 0] || `Gene_${i}`, lfc, padj });
+          }
+        }
+        if (!parsed.length) return alert("No valid numeric rows found!");
+        window._volcanoData = parsed;
+        drawVolcano();
+      };
+      r.readAsText(f);
+    }
+
+    function drawVolcano() {
+      const data = window._volcanoData || [];
+      if (!data.length) return;
+      const fcCut = parseFloat(fcSlider.value), pCut = parseFloat(pSlider.value);
+      const negLogCut = -Math.log10(pCut);
+      const canvas = document.getElementById('volcanoCanvas'), ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height, pad = { l: 65, r: 30, t: 50, b: 55 };
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+
+      let maxX = 4, maxY = 12;
+      const pts = data.map(d => {
+        const y = Math.min(50, -Math.log10(Math.max(1e-50, d.padj)));
+        if (Math.abs(d.lfc) + 0.5 > maxX) maxX = Math.ceil(Math.abs(d.lfc) + 0.5);
+        if (y + 1 > maxY) maxY = Math.ceil(y + 1);
+        let cat = "NS";
+        if (d.padj < pCut && d.lfc >= fcCut) cat = "UP";
+        else if (d.padj < pCut && d.lfc <= -fcCut) cat = "DOWN";
+        return { ...d, y, cat };
+      });
+
+      const toX = x => pad.l + ((x + maxX) / (2 * maxX)) * (W - pad.l - pad.r);
+      const toY = y => H - pad.b - (y / maxY) * (H - pad.t - pad.b);
+
+      // Axes & Threshold lines
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
+      ctx.strokeRect(pad.l, pad.t, W - pad.l - pad.r, H - pad.t - pad.b);
+
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = "#64748b";
+      ctx.beginPath(); ctx.moveTo(toX(fcCut), pad.t); ctx.lineTo(toX(fcCut), H - pad.b); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(toX(-fcCut), pad.t); ctx.lineTo(toX(-fcCut), H - pad.b); ctx.stroke();
+      if (negLogCut <= maxY) {
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(negLogCut)); ctx.lineTo(W - pad.r, toY(negLogCut)); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      let up = 0, down = 0, ns = 0;
+      window._plottedPts = [];
+      for (const p of pts) {
+        const cx = toX(p.lfc), cy = toY(p.y);
+        window._plottedPts.push({ ...p, cx, cy });
+        if (p.cat === "UP") { ctx.fillStyle = "#e11d48"; up++; }
+        else if (p.cat === "DOWN") { ctx.fillStyle = "#2563eb"; down++; }
+        else { ctx.fillStyle = "#94a3b8"; ns++; }
+        ctx.beginPath(); ctx.arc(cx, cy, p.cat === "NS" ? 3.5 : 4.8, 0, Math.PI * 2); ctx.fill();
+        if (p.cat !== "NS" && pts.length <= 120) {
+          ctx.fillStyle = "#0f172a"; ctx.font = "bold 10px sans-serif";
+          ctx.fillText(p.gene, cx + 6, cy + 3);
+        }
+      }
+
+      // Labels
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(volcanoTitleInput.value || "Volcano Plot", W / 2, 28);
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText("log2 Fold Change", W / 2, H - 15);
+      ctx.save(); ctx.translate(18, H / 2); ctx.rotate(-Math.PI / 2); ctx.fillText("-log10 (adjusted p-value)", 0, 0); ctx.restore();
+
+      volcanoCounts.innerHTML = `<span class="text-rose-600">▲ Upregulated: ${up}</span>  |  <span class="text-blue-600">▼ Downregulated: ${down}</span>  |  <span class="text-slate-500">NS: ${ns}</span>`;
+    }
+
+    volcanoCanvas.addEventListener('mousemove', (e) => {
+      if (!window._plottedPts) return;
+      const rect = volcanoCanvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (volcanoCanvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (volcanoCanvas.height / rect.height);
+      const hit = window._plottedPts.find(p => Math.hypot(p.cx - mx, p.cy - my) < 7);
+      if (hit) {
+        volcanoTooltip.innerText = `${hit.gene} | log2FC: ${hit.lfc} | padj: ${hit.padj.toExponential(2)}`;
+        volcanoTooltip.style.left = `${e.offsetX + 12}px`;
+        volcanoTooltip.style.top = `${e.offsetY - 10}px`;
+        volcanoTooltip.classList.remove('hidden');
+      } else volcanoTooltip.classList.add('hidden');
+    });
+
+    function downloadVolcanoPng() {
+      const a = document.createElement('a');
+      a.href = volcanoCanvas.toDataURL('image/png');
+      a.download = 'BioForge_Volcano_Plot.png';
+      a.click();
+    }
+
+    function downloadSigDegsCsv() {
+      if (!window._plottedPts) return;
+      let csv = "Gene,log2FoldChange,padj,Regulation\n";
+      for (const p of window._plottedPts) {
+        if (p.cat !== "NS") csv += `${p.gene},${p.lfc},${p.padj},${p.cat}\n`;
+      }
+      downloadText('BioForge_Significant_DEGs.csv', csv);
+    }
+
+    // 5. PAIRWISE ALIGNMENT
+    function runAlignment() {
+      const a = seqA.value.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0, 600);
+      const b = seqB.value.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0, 600);
+      if (!a || !b) return alert("Enter both sequences!");
+      const mode = alignMode.value, match = 2, mis = -1, gap = -2;
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      let maxI = 0, maxJ = 0, maxScore = 0;
+
+      if (mode === 'global') {
+        for (let i = 0; i <= m; i++) dp[i][0] = i * gap;
+        for (let j = 0; j <= n; j++) dp[0][j] = j * gap;
+      }
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const sc = dp[i-1][j-1] + (a[i-1] === b[j-1] ? match : mis);
+          const del = dp[i-1][j] + gap, ins = dp[i][j-1] + gap;
+          dp[i][j] = mode === 'local' ? Math.max(0, sc, del, ins) : Math.max(sc, del, ins);
+          if (dp[i][j] >= maxScore) { maxScore = dp[i][j]; maxI = i; maxJ = j; }
+        }
+      }
+
+      let i = mode === 'local' ? maxI : m, j = mode === 'local' ? maxJ : n;
+      let alnA = "", alnB = "", mid = "", matches = 0;
+      while ((mode === 'global' && (i > 0 || j > 0)) || (mode === 'local' && i > 0 && j > 0 && dp[i][j] > 0)) {
+        if (i > 0 && j > 0 && dp[i][j] === dp[i-1][j-1] + (a[i-1] === b[j-1] ? match : mis)) {
+          alnA = a[i-1] + alnA; alnB = b[j-1] + alnB;
+          if (a[i-1] === b[j-1]) { mid = "|" + mid; matches++; } else mid = "." + mid;
+          i--; j--;
+        } else if (i > 0 && dp[i][j] === dp[i-1][j] + gap) {
+          alnA = a[i-1] + alnA; alnB = "-" + alnB; mid = " " + mid; i--;
+        } else {
+          alnA = "-" + alnA; alnB = b[j-1] + alnB; mid = " " + mid; j--;
+        }
+      }
+      const score = mode === 'local' ? maxScore : dp[m][n];
+      const ident = ((matches / alnA.length) * 100).toFixed(1);
+      const report = `Mode: ${mode.toUpperCase()} | Score: ${score} | Identity: ${matches}/${alnA.length} (${ident}%)\n\nSeq1: ${alnA}\n      ${mid}\nSeq2: ${alnB}`;
+      alignOutput.innerText = report;
+      alignOutput.classList.remove('hidden');
+      dlAlignBtn.classList.remove('hidden');
+      window._lastAlignTxt = report;
+    }
+
+    // 6. RESTRICTION DIGEST
+    function runDigest() {
+      const s = digestSeq.value.replace(/[^ATGCatgc]/g,'').toUpperCase();
+      if (!s) return alert("Enter DNA sequence!");
+      const enzymes = [
+        ["EcoRI","GAATTC",1],["BamHI","GGATCC",1],["HindIII","AAGCTT",1],["NotI","GCGGCCGC",2],
+        ["XhoI","CTCGAG",1],["XbaI","TCTAGA",1],["SalI","GTCGAC",1],["PstI","CTGCAG",5],
+        ["SmaI","CCCGGG",3],["KpnI","GGTACC",5],["SacI","GAGCTC",5],["TaqI","TCGA",1]
+      ];
+      let csv = "Enzyme,Recognition_Site,Cuts_Count,Cut_Positions_bp,Fragment_Sizes_bp\n";
+      let html = `<table class="w-full text-xs border rounded-xl overflow-hidden"><thead class="bg-slate-900 text-white"><tr><th class="p-2.5 text-left">Enzyme</th><th class="p-2.5">Site</th><th class="p-2.5">Cuts</th><th class="p-2.5">Cut Positions (bp)</th><th class="p-2.5">Linear Fragments (bp)</th></tr></thead><tbody>`;
+      for (const [enz, site, offset] of enzymes) {
+        const cuts = [];
+        let idx = s.indexOf(site);
+        while (idx !== -1) { cuts.push(idx + offset); idx = s.indexOf(site, idx + 1); }
+        if (cuts.length) {
+          const pts = [0, ...cuts, s.length];
+          const frags = [];
+          for (let k = 1; k < pts.length; k++) frags.push(pts[k] - pts[k-1]);
+          frags.sort((a,b) => b - a);
+          html += `<tr class="border-b"><td class="p-2.5 font-extrabold text-blue-950">${enz}</td><td class="p-2.5 text-center mono">${site}</td><td class="p-2.5 text-center font-bold text-teal-700">${cuts.length}</td><td class="p-2.5 text-center mono">${cuts.join(', ')}</td><td class="p-2.5 text-center font-bold">${frags.join(' bp, ')} bp</td></tr>`;
+          csv += `${enz},${site},${cuts.length},"${cuts.join(';')}","${frags.join(';')}"\n`;
+        }
+      }
+      html += `</tbody></table>`;
+      digestOutput.innerHTML = html;
+      dlDigestBtn.classList.remove('hidden');
+      window._lastDigestCsv = csv;
+    }
+
+    // 7. WET-LAB CALCULATORS
+    function calcPcrMix() {
+      const n = Number(pcrSamples.value) || 1, v = Number(pcrVol.value) || 25;
+      const mult = n * 1.1;
+      const items = [
+        ["2X Taq/Phusion Master Mix", v * 0.5],
+        ["Forward Primer (10 µM)", v * 0.04],
+        ["Reverse Primer (10 µM)", v * 0.04],
+        ["Template DNA", v * 0.08],
+        ["Nuclease-Free Water", v * 0.34]
+      ];
+      let csv = "Reagent,1X_Volume_uL,MasterMix_with_10pct_Extra_uL\n";
+      pcrMixTable.innerHTML = items.map(([name, one]) => {
+        const tot = (one * mult).toFixed(1);
+        csv += `"${name}",${one.toFixed(2)},${tot}\n`;
+        return `<div class="flex justify-between py-1 border-b last:border-0"><span>${name}</span><b>${one.toFixed(1)} µL → <span class="text-teal-700">${tot} µL</span></b></div>`;
+      }).join('');
+      window._lastPcrCsv = csv;
+    }
+
+    function calcDilution() {
+      const c1 = Number(c1Val.value), c2 = Number(c2Val.value), v2 = Number(v2Val.value);
+      if (!c1 || c1 < c2) { dilutionResult.innerText = "Stock (C1) must be greater than Target (C2)."; return; }
+      const v1 = ((c2 * v2) / c1).toFixed(2);
+      const buf = (v2 - v1).toFixed(2);
+      dilutionResult.innerText = `Add ${v1} µL of Stock + ${buf} µL of Buffer/Water = ${v2} µL final.`;
+    }
+
+    // 8. CODON USAGE
+    function runCodonTool() {
+      const s = codonSeq.value.replace(/[^ATGCatgc]/g,'').toUpperCase();
+      if (s.length < 3) return alert("Enter coding sequence!");
+      const counts = {};
+      let total = 0;
+      for (let i = 0; i + 3 <= s.length; i += 3) {
+        const c = s.slice(i, i + 3);
+        counts[c] = (counts[c] || 0) + 1;
+        total++;
+      }
+      let csv = "Codon,Amino_Acid,Count,Frequency_Percent\n";
+      codonOutput.innerHTML = Object.keys(CODON_TABLE).map(c => {
+        const cnt = counts[c] || 0, pct = total ? ((cnt / total) * 100).toFixed(1) : "0.0";
+        csv += `${c},${CODON_TABLE[c]},${cnt},${pct}\n`;
+        return `<div class="p-2 rounded-lg border ${cnt > 0 ? 'bg-teal-50 border-teal-300' : 'bg-slate-50 opacity-60'} text-center">
+          <div class="mono font-extrabold text-xs text-blue-950">${c} <span class="text-teal-700">(${CODON_TABLE[c]})</span></div>
+          <div class="text-[11px] font-bold mt-0.5">${cnt} <span class="text-slate-500">(${pct}%)</span></div>
+        </div>`;
+      }).join('');
+      dlCodonBtn.classList.remove('hidden');
+      window._lastCodonCsv = csv;
+    }
+  </script>
+</body>
+</html>
