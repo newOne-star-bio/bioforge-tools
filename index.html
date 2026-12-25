@@ -22,29 +22,29 @@
     }
   </script>
   <style>
-    body { background-color: #f9fafb; color: #111827; -webkit-font-smoothing: antialiased; }
+    body { background-color: #f1f5f9; color: #0f172a; -webkit-font-smoothing: antialiased; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans text-sm">
 
-  <!-- CLEAN SCIENTIFIC TOPBAR -->
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+  <!-- MATTE CHARCOAL SCIENTIFIC HEADER -->
+  <header class="bg-slate-800 text-slate-100 border-b border-slate-700 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 cursor-pointer" onclick="openTool('home')">
-        <div class="w-7 h-7 rounded bg-blue-700 text-white flex items-center justify-center font-mono font-semibold text-xs tracking-tighter">BF</div>
-        <div class="flex items-baseline gap-2">
-          <span class="font-bold text-gray-900 text-base tracking-tight">BioForge</span>
-          <span class="hidden sm:inline text-xs text-gray-400 font-normal">/ Computational Biology Workbench</span>
+        <div class="w-8 h-8 rounded-md bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-xs tracking-tight shadow-inner">BF</div>
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-bold text-white text-base tracking-tight">BioForge</span>
+          <span class="hidden sm:inline text-xs text-slate-400 font-normal">Genomics & Sequence Workbench</span>
         </div>
       </div>
 
-      <nav class="flex items-center gap-1 sm:gap-2 text-xs font-medium">
-        <button onclick="openTool('home')" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition">Directory</button>
-        <button onclick="openTool('volcano')" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition">Volcano Plot</button>
-        <button onclick="openTool('fasta')" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition">FASTA Tools</button>
-        <button onclick="openTool('about')" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition">Documentation & Privacy</button>
+      <nav class="flex items-center gap-1.5 text-xs font-medium">
+        <button onclick="openTool('home')" class="px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-700/80 transition">All Tools</button>
+        <button onclick="openTool('volcano')" class="px-3 py-1.5 rounded-md bg-emerald-700 hover:bg-emerald-600 text-white transition">Volcano Plotter</button>
+        <button onclick="openTool('fasta')" class="px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-700/80 transition">FASTA</button>
+        <button onclick="openTool('about')" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white hover:bg-slate-700/80 transition">Methodology</button>
       </nav>
     </div>
   </header>
@@ -54,28 +54,28 @@
 
     <!-- SIDEBAR -->
     <aside class="lg:col-span-3 space-y-4">
-      <div class="bg-white rounded-lg border border-gray-200 p-2.5">
-        <div class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Analysis Modules</div>
+      <div class="bg-white rounded-lg border border-slate-200/90 shadow-xs p-2.5">
+        <div class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Workbench Modules</div>
         <div class="space-y-0.5 mt-1" id="sidebarNav">
-          <button onclick="openTool('home')" data-nav="home" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 flex items-center justify-between">
-            <span>All Utilities</span><span class="text-[11px] font-mono text-blue-600">08</span>
+          <button onclick="openTool('home')" data-nav="home" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border-l-2 border-emerald-600 flex items-center justify-between">
+            <span>Overview Directory</span><span class="text-[11px] font-mono bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded">8</span>
           </button>
-          <button onclick="openTool('fasta')" data-nav="fasta" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50">Multi-FASTA Analyzer</button>
-          <button onclick="openTool('translate')" data-nav="translate" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50">6-Frame Translator & ORF</button>
-          <button onclick="openTool('primer')" data-nav="primer" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50">PCR Primer Thermodynamics</button>
-          <button onclick="openTool('volcano')" data-nav="volcano" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50">DESeq2 Volcano Plotter</button>
-          <button onclick="openTool('align')" data-nav="align" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50">Pairwise Sequence Alignment</button>
-          <button onclick="openTool('digest')" data-nav="digest" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50">Restriction Digest Map</button>
-          <button onclick="openTool('labcalc')" data-nav="labcalc" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50">PCR Master-Mix & Dilution</button>
-          <button onclick="openTool('codon')" data-nav="codon" class="nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50">Codon Usage Frequency</button>
+          <button onclick="openTool('fasta')" data-nav="fasta" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100">1. Multi-FASTA Analyzer</button>
+          <button onclick="openTool('translate')" data-nav="translate" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100">2. 6-Frame Translator & ORF</button>
+          <button onclick="openTool('primer')" data-nav="primer" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100">3. PCR Primer Tm & Dimer</button>
+          <button onclick="openTool('volcano')" data-nav="volcano" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100">4. DESeq2 Volcano Plotter</button>
+          <button onclick="openTool('align')" data-nav="align" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100">5. Pairwise Alignment</button>
+          <button onclick="openTool('digest')" data-nav="digest" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100">6. Restriction Digest Map</button>
+          <button onclick="openTool('labcalc')" data-nav="labcalc" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100">7. PCR Master-Mix & Dilution</button>
+          <button onclick="openTool('codon')" data-nav="codon" class="nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100">8. Codon Usage Bias</button>
         </div>
       </div>
 
-      <div class="bg-white rounded-lg border border-gray-200 p-4 space-y-1.5">
-        <div class="flex items-center gap-1.5 text-xs font-semibold text-gray-800">
-          <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Local Client Execution
+      <div class="bg-slate-800 text-slate-200 rounded-lg p-4 space-y-1.5 border border-slate-700">
+        <div class="flex items-center gap-2 text-xs font-semibold text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Client-Side Runtime
         </div>
-        <p class="text-xs text-gray-500 leading-relaxed">Sequences and differential expression tables execute strictly in browser memory. Zero server transmission.</p>
+        <p class="text-xs text-slate-300 leading-relaxed">Sequences and RNA-seq matrices process directly in browser memory with zero server upload and instant CSV/PNG export.</p>
       </div>
     </aside>
 
@@ -84,171 +84,174 @@
 
       <!-- 0. DIRECTORY DASHBOARD -->
       <section id="tool-home" class="tool-sec space-y-5">
-        <div class="bg-white rounded-lg border border-gray-200 p-6">
+        <div class="bg-white rounded-lg border border-slate-200 border-t-4 border-t-emerald-600 p-6 shadow-xs">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h1 class="text-xl font-bold text-gray-900 tracking-tight">Sequence & Transcriptomics Utilities</h1>
-              <p class="text-xs text-gray-500 mt-1 max-w-xl">Lightweight, deterministic bioinformatics tools for sequence manipulation, primer verification, and publication-grade RNA-seq plotting.</p>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200 mb-2">
+                v1.2 • LOCAL COMPUTATION ENGINE
+              </div>
+              <h1 class="text-xl font-bold text-slate-900 tracking-tight">Sequence, Cloning & Transcriptomics Utilities</h1>
+              <p class="text-xs text-slate-600 mt-1 max-w-xl">Fast, deterministic bioinformatics utilities built for daily sequence manipulation, primer verification, and publication-ready RNA-seq figures.</p>
             </div>
             <div class="w-full md:w-72">
-              <input type="text" id="toolSearch" oninput="filterCards()" placeholder="Filter utilities..." class="w-full px-3 py-2 rounded-md border border-gray-300 bg-gray-50 focus:bg-white focus:border-blue-600 text-xs outline-none transition" />
+              <input type="text" id="toolSearch" oninput="filterCards()" placeholder="Search tools (FASTA, Primer, Volcano)..." class="w-full px-3.5 py-2 rounded-md border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-600 text-xs outline-none transition" />
             </div>
           </div>
         </div>
 
-        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div onclick="openTool('fasta')" data-tags="fasta gc content reverse complement cleaner sequence" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-600 transition">
-            <div class="flex justify-between items-center text-[11px] font-mono text-gray-400"><span>SEQ-01 • FASTA</span><span class="text-blue-700 font-sans font-medium">Launch →</span></div>
-            <h2 class="text-sm font-semibold text-gray-900 mt-1.5">Multi-FASTA Analyzer & Cleaner</h2>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Sanitize multi-record FASTA headers, calculate GC%, AT%, molecular weight, and export reverse-complemented files.</p>
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div onclick="openTool('fasta')" data-tags="fasta gc content reverse complement cleaner sequence" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-slate-200 border-l-4 border-l-emerald-600 hover:shadow-md transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">Sequence</span><span class="text-xs font-semibold text-emerald-700">Open →</span></div>
+            <h2 class="text-sm font-bold text-slate-900 mt-2">1. Multi-FASTA Analyzer & Cleaner</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Sanitize multi-record FASTA headers, calculate GC%, AT%, molecular weight, and export reverse-complemented files.</p>
           </div>
 
-          <div onclick="openTool('translate')" data-tags="dna rna protein translation 6 frame orf codon" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-600 transition">
-            <div class="flex justify-between items-center text-[11px] font-mono text-gray-400"><span>SEQ-02 • TRANSLATION</span><span class="text-blue-700 font-sans font-medium">Launch →</span></div>
-            <h2 class="text-sm font-semibold text-gray-900 mt-1.5">6-Frame Translator & ORF Finder</h2>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Translate nucleotide sequences across +1/+2/+3 and -1/-2/-3 frames with automatic longest ORF extraction.</p>
+          <div onclick="openTool('translate')" data-tags="dna rna protein translation 6 frame orf codon" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-slate-200 border-l-4 border-l-sky-600 hover:shadow-md transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-sky-50 text-sky-800">Translation</span><span class="text-xs font-semibold text-sky-700">Open →</span></div>
+            <h2 class="text-sm font-bold text-slate-900 mt-2">2. 6-Frame Translator & ORF Finder</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Translate nucleotide sequences across +1/+2/+3 and -1/-2/-3 frames with automatic longest ORF extraction.</p>
           </div>
 
-          <div onclick="openTool('primer')" data-tags="pcr primer tm melting temperature gc clamp dimer" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-600 transition">
-            <div class="flex justify-between items-center text-[11px] font-mono text-gray-400"><span>PCR-03 • OLIGOS</span><span class="text-blue-700 font-sans font-medium">Launch →</span></div>
-            <h2 class="text-sm font-semibold text-gray-900 mt-1.5">PCR Primer Thermodynamics</h2>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Evaluate salt-adjusted melting temperature (Tm), 3' GC clamp stability, ΔTm pairing, and self-dimer risk.</p>
+          <div onclick="openTool('primer')" data-tags="pcr primer tm melting temperature gc clamp dimer" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-slate-200 border-l-4 border-l-amber-600 hover:shadow-md transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-amber-50 text-amber-800">PCR Oligos</span><span class="text-xs font-semibold text-amber-700">Open →</span></div>
+            <h2 class="text-sm font-bold text-slate-900 mt-2">3. PCR Primer Thermodynamics</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Evaluate salt-adjusted melting temperature (Tm), 3' GC clamp stability, ΔTm pairing, and self-dimer risk.</p>
           </div>
 
-          <div onclick="openTool('volcano')" data-tags="deseq2 rna seq volcano plot csv gene expression" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-600 transition">
-            <div class="flex justify-between items-center text-[11px] font-mono text-gray-400"><span>RNA-04 • DIFF EXPR</span><span class="text-blue-700 font-sans font-medium">Launch →</span></div>
-            <h2 class="text-sm font-semibold text-gray-900 mt-1.5">DESeq2 Interactive Volcano Plotter</h2>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Inspect differential gene expression CSV/TSV tables with interactive log2FC/padj thresholds and PNG/CSV export.</p>
+          <div onclick="openTool('volcano')" data-tags="deseq2 rna seq volcano plot csv gene expression" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-slate-200 border-l-4 border-l-rose-600 hover:shadow-md transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-rose-50 text-rose-800">RNA-Seq</span><span class="text-xs font-semibold text-rose-700">Open →</span></div>
+            <h2 class="text-sm font-bold text-slate-900 mt-2">4. DESeq2 Interactive Volcano Plotter</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Inspect differential gene expression CSV/TSV tables with live log2FC/padj sliders and PNG/CSV export.</p>
           </div>
 
-          <div onclick="openTool('align')" data-tags="pairwise alignment needleman wunsch smith waterman blast" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-600 transition">
-            <div class="flex justify-between items-center text-[11px] font-mono text-gray-400"><span>ALN-05 • DYNAMIC PROG</span><span class="text-blue-700 font-sans font-medium">Launch →</span></div>
-            <h2 class="text-sm font-semibold text-gray-900 mt-1.5">Pairwise Sequence Alignment</h2>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Compute Needleman-Wunsch (Global) and Smith-Waterman (Local) alignments with identity percentage metrics.</p>
+          <div onclick="openTool('align')" data-tags="pairwise alignment needleman wunsch smith waterman blast" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-slate-200 border-l-4 border-l-indigo-600 hover:shadow-md transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-indigo-50 text-indigo-800">Alignment</span><span class="text-xs font-semibold text-indigo-700">Open →</span></div>
+            <h2 class="text-sm font-bold text-slate-900 mt-2">5. Pairwise Sequence Alignment</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Compute Needleman-Wunsch (Global) and Smith-Waterman (Local) alignments with identity percentage metrics.</p>
           </div>
 
-          <div onclick="openTool('digest')" data-tags="restriction enzyme digest ecori bamhi hindiii plasmid" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-600 transition">
-            <div class="flex justify-between items-center text-[11px] font-mono text-gray-400"><span>CLN-06 • ENZYMES</span><span class="text-blue-700 font-sans font-medium">Launch →</span></div>
-            <h2 class="text-sm font-semibold text-gray-900 mt-1.5">Restriction Digest Simulator</h2>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Map standard endonuclease recognition sites (EcoRI, BamHI, HindIII, NotI) and calculate linear fragment sizes.</p>
+          <div onclick="openTool('digest')" data-tags="restriction enzyme digest ecori bamhi hindiii plasmid" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-slate-200 border-l-4 border-l-teal-600 hover:shadow-md transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-teal-50 text-teal-800">Cloning</span><span class="text-xs font-semibold text-teal-700">Open →</span></div>
+            <h2 class="text-sm font-bold text-slate-900 mt-2">6. Restriction Digest Simulator</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Map standard endonuclease recognition sites (EcoRI, BamHI, HindIII, NotI) and calculate linear fragment sizes.</p>
           </div>
 
-          <div onclick="openTool('labcalc')" data-tags="molarity dilution pcr master mix calculator wet lab" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-600 transition">
-            <div class="flex justify-between items-center text-[11px] font-mono text-gray-400"><span>LAB-07 • BENCH</span><span class="text-blue-700 font-sans font-medium">Launch →</span></div>
-            <h2 class="text-sm font-semibold text-gray-900 mt-1.5">PCR Master-Mix & Dilution Calculator</h2>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Build multi-reaction PCR reagent tables with 10% dead-volume allowance and C1V1 stock dilution formulas.</p>
+          <div onclick="openTool('labcalc')" data-tags="molarity dilution pcr master mix calculator wet lab" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-slate-200 border-l-4 border-l-slate-600 hover:shadow-md transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">Wet Lab</span><span class="text-xs font-semibold text-slate-700">Open →</span></div>
+            <h2 class="text-sm font-bold text-slate-900 mt-2">7. PCR Master-Mix & Dilution Calculator</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Build multi-reaction PCR reagent tables with 10% dead-volume allowance and C1V1 stock dilution formulas.</p>
           </div>
 
-          <div onclick="openTool('codon')" data-tags="codon usage frequency bias amino acid" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-600 transition">
-            <div class="flex justify-between items-center text-[11px] font-mono text-gray-400"><span>EVO-08 • CODONS</span><span class="text-blue-700 font-sans font-medium">Launch →</span></div>
-            <h2 class="text-sm font-semibold text-gray-900 mt-1.5">Codon Usage Frequency Analyzer</h2>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Quantify triplet codon counts and relative synonymous usage percentages across coding sequences.</p>
+          <div onclick="openTool('codon')" data-tags="codon usage frequency bias amino acid" class="tool-card cursor-pointer bg-white p-4 rounded-lg border border-slate-200 border-l-4 border-l-cyan-600 hover:shadow-md transition">
+            <div class="flex justify-between items-center"><span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-cyan-50 text-cyan-800">Codon Bias</span><span class="text-xs font-semibold text-cyan-700">Open →</span></div>
+            <h2 class="text-sm font-bold text-slate-900 mt-2">8. Codon Usage Frequency Analyzer</h2>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Quantify triplet codon counts and relative synonymous usage percentages across coding sequences.</p>
           </div>
         </div>
       </section>
 
       <!-- 1. MULTI-FASTA ANALYZER -->
-      <section id="tool-fasta" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-gray-200 pb-3">
+      <section id="tool-fasta" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-emerald-600 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3">
           <div>
-            <h2 class="text-base font-bold text-gray-900">Multi-FASTA Sequence Analyzer & Cleaner</h2>
-            <p class="text-xs text-gray-500">Input single or multi-record FASTA text or import a local `.fasta` / `.fa` file.</p>
+            <h2 class="text-base font-bold text-slate-900">1. Multi-FASTA Sequence Analyzer & Cleaner</h2>
+            <p class="text-xs text-slate-500">Input single or multi-record FASTA text or import a local `.fasta` / `.fa` file.</p>
           </div>
           <div class="flex gap-2">
-            <button onclick="loadFastaSample()" class="px-3 py-1.5 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-xs font-medium text-gray-700">Load Sample</button>
-            <label class="px-3 py-1.5 rounded-md border border-gray-300 bg-gray-50 hover:bg-gray-100 text-gray-800 text-xs font-medium cursor-pointer">Import File<input type="file" accept=".fa,.fasta,.txt" onchange="readFileToInput(this, 'fastaInput')" class="hidden" /></label>
+            <button onclick="loadFastaSample()" class="px-3 py-1.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700">Load Sample</button>
+            <label class="px-3 py-1.5 rounded-md bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-medium cursor-pointer">Import File<input type="file" accept=".fa,.fasta,.txt" onchange="readFileToInput(this, 'fastaInput')" class="hidden" /></label>
           </div>
         </div>
 
         <textarea id="fastaInput" rows="6" placeholder=">BRCA1_exon11
-ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p-3 rounded-md border border-gray-300 font-mono text-xs focus:border-blue-600 outline-none"></textarea>
+ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p-3 rounded-md border border-slate-300 font-mono text-xs focus:border-emerald-600 outline-none"></textarea>
 
         <div class="flex flex-wrap gap-2 items-center">
-          <select id="fastaOp" class="px-3 py-1.5 rounded-md border border-gray-300 text-xs font-medium bg-white">
+          <select id="fastaOp" class="px-3 py-1.5 rounded-md border border-slate-300 text-xs font-medium bg-slate-50">
             <option value="clean">Sanitize & Uppercase</option>
             <option value="revcomp">Reverse Complement (5'→3')</option>
             <option value="comp">Complement Only</option>
             <option value="rev">Reverse Only</option>
             <option value="rna">Transcribe DNA → RNA (T→U)</option>
           </select>
-          <button onclick="runFastaTool()" class="bg-blue-700 hover:bg-blue-800 text-white font-medium px-4 py-1.5 rounded-md text-xs transition">Run Analysis</button>
-          <button id="dlFastaBtn" onclick="downloadText('bioforge_sequences.fasta', window._lastFastaOut)" class="hidden border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md text-xs">Export .FASTA</button>
-          <button id="dlFastaCsvBtn" onclick="downloadText('bioforge_fasta_stats.csv', window._lastFastaCsv)" class="hidden border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md text-xs">Export Stats .CSV</button>
+          <button onclick="runFastaTool()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-1.5 rounded-md text-xs transition">Run Analysis</button>
+          <button id="dlFastaBtn" onclick="downloadText('bioforge_sequences.fasta', window._lastFastaOut)" class="hidden bg-slate-800 hover:bg-slate-900 text-white font-medium px-3.5 py-1.5 rounded-md text-xs">Download .FASTA</button>
+          <button id="dlFastaCsvBtn" onclick="downloadText('bioforge_fasta_stats.csv', window._lastFastaCsv)" class="hidden border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium px-3.5 py-1.5 rounded-md text-xs">Export Stats .CSV</button>
         </div>
 
         <div id="fastaStatsTable" class="overflow-x-auto"></div>
-        <textarea id="fastaOutput" rows="6" readonly class="hidden w-full p-3 rounded-md border border-gray-300 bg-gray-50 text-gray-800 font-mono text-xs"></textarea>
+        <textarea id="fastaOutput" rows="6" readonly class="hidden w-full p-3 rounded-md border border-slate-700 bg-slate-900 text-emerald-300 font-mono text-xs"></textarea>
       </section>
 
       <!-- 2. 6-FRAME TRANSLATOR -->
-      <section id="tool-translate" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-4">
-        <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+      <section id="tool-translate" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-sky-600 space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
           <div>
-            <h2 class="text-base font-bold text-gray-900">6-Frame Nucleotide Translator & ORF Finder</h2>
-            <p class="text-xs text-gray-500">Standard genetic code translation across forward (+1, +2, +3) and reverse (-1, -2, -3) frames.</p>
+            <h2 class="text-base font-bold text-slate-900">2. 6-Frame Nucleotide Translator & ORF Finder</h2>
+            <p class="text-xs text-slate-500">Standard genetic code translation across forward (+1, +2, +3) and reverse (-1, -2, -3) frames.</p>
           </div>
-          <button onclick="document.getElementById('transInput').value='>TP53_CDS\nATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAGGAAACATTTTCAGACCTATGGAAACTACTTCCTGAAAACAACGTTCTGTCCCCCTTGCCGTCCCAAGCAATGGATGATTTGATGCTGTCCCCGGACGATATTGAACAATGGTTCACTGAAGACCCAGGTCCAGATGAAGCTCCCAGAATGCCAGAGGCTGCTCCCCCCGTGGCCCCTGCACCAGCAGCTCCTACACCGGCGGCCCCTGCACCAGCCCCCTCCTGGCCCCTGTCATCTTCTGTCCCTTCCCAGAAAACCTACCAGGGCAGCTACGGTTTCCGTCTGGGCTTCTTGCATTCTGGGACAGCCAAGTCTGTGACTTGCACGTACTCCCCTGCCCTCAACAAGATGTTTTGCCAACTGGCCAAGACCTGCCCTGTGCAGCTGTGGGTTGATTCCACACCCCCGCCCGGCACCCGCGTCCGCGCCATGGCCATCTACAAGCAGTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAGCGATGGTCTGGCCCCTCCTCAGCATCTTATCCGAGTGGAAGGAAATTTGCGTGTGGAGTATTTGGATGACAGAAACACTTTTCGACATAGTGTGGTGGTGCCCTATGAGCCGCCTGAGGTTGGCTCTGACTGTACCACCATCCACTACAACTACATGTGTAACAGTTCCTGCATGGGCGGCATGAACCGGAGGCCCATCCTCACCATCATCACACTGGAAGACTCCAGTGGTAATCTACTGGGACGGAACAGCTTTGAGGTGCGTGTTTGTGCCTGTCCTGGGAGAGACCGGCGCACAGAGGAAGAGAATCTCCGCAAGAAAGGGGAGCCTCACCACGAGCTGCCCCCAGGGAGCACTAAGCGAGCACTGCCCAACAACACCAGCTCCTCTCCCCAGCCAAAGAAGAAACCACTGGATGGAGAATATTTCACCCTTCAGATCCGTGGGCGTGAGCGCTTCGAGATGTTCCGAGAGCTGAATGAGGCCTTGGAACTCAAGGATGCCCAGGCTGGGAAGGAGCCAGGGGGGAGCAGGGCTCACTCCAGCCACCTGAAGTCCAAAAAGGGTCAGTCTACCTCCCGCCATAAAAAACTCATGTTCAAGACAGAAGGGCCTGACTCAGACTGA'; runTranslate()" class="px-3 py-1.5 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-xs font-medium">Load TP53 Sample</button>
+          <button onclick="document.getElementById('transInput').value='>TP53_CDS\nATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAGGAAACATTTTCAGACCTATGGAAACTACTTCCTGAAAACAACGTTCTGTCCCCCTTGCCGTCCCAAGCAATGGATGATTTGATGCTGTCCCCGGACGATATTGAACAATGGTTCACTGAAGACCCAGGTCCAGATGAAGCTCCCAGAATGCCAGAGGCTGCTCCCCCCGTGGCCCCTGCACCAGCAGCTCCTACACCGGCGGCCCCTGCACCAGCCCCCTCCTGGCCCCTGTCATCTTCTGTCCCTTCCCAGAAAACCTACCAGGGCAGCTACGGTTTCCGTCTGGGCTTCTTGCATTCTGGGACAGCCAAGTCTGTGACTTGCACGTACTCCCCTGCCCTCAACAAGATGTTTTGCCAACTGGCCAAGACCTGCCCTGTGCAGCTGTGGGTTGATTCCACACCCCCGCCCGGCACCCGCGTCCGCGCCATGGCCATCTACAAGCAGTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAGCGATGGTCTGGCCCCTCCTCAGCATCTTATCCGAGTGGAAGGAAATTTGCGTGTGGAGTATTTGGATGACAGAAACACTTTTCGACATAGTGTGGTGGTGCCCTATGAGCCGCCTGAGGTTGGCTCTGACTGTACCACCATCCACTACAACTACATGTGTAACAGTTCCTGCATGGGCGGCATGAACCGGAGGCCCATCCTCACCATCATCACACTGGAAGACTCCAGTGGTAATCTACTGGGACGGAACAGCTTTGAGGTGCGTGTTTGTGCCTGTCCTGGGAGAGACCGGCGCACAGAGGAAGAGAATCTCCGCAAGAAAGGGGAGCCTCACCACGAGCTGCCCCCAGGGAGCACTAAGCGAGCACTGCCCAACAACACCAGCTCCTCTCCCCAGCCAAAGAAGAAACCACTGGATGGAGAATATTTCACCCTTCAGATCCGTGGGCGTGAGCGCTTCGAGATGTTCCGAGAGCTGAATGAGGCCTTGGAACTCAAGGATGCCCAGGCTGGGAAGGAGCCAGGGGGGAGCAGGGCTCACTCCAGCCACCTGAAGTCCAAAAAGGGTCAGTCTACCTCCCGCCATAAAAAACTCATGTTCAAGACAGAAGGGCCTGACTCAGACTGA'; runTranslate()" class="px-3 py-1.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium">Load TP53 Sample</button>
         </div>
-        <textarea id="transInput" rows="4" placeholder="Paste DNA or RNA sequence..." class="w-full p-3 rounded-md border border-gray-300 font-mono text-xs focus:border-blue-600 outline-none"></textarea>
+        <textarea id="transInput" rows="4" placeholder="Paste DNA or RNA sequence..." class="w-full p-3 rounded-md border border-slate-300 font-mono text-xs focus:border-sky-600 outline-none"></textarea>
         <div class="flex gap-2">
-          <button onclick="runTranslate()" class="bg-blue-700 hover:bg-blue-800 text-white font-medium px-4 py-1.5 rounded-md text-xs">Translate 6 Frames</button>
-          <button id="dlTransBtn" onclick="downloadText('bioforge_6frame_translation.txt', window._lastTransTxt)" class="hidden border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md text-xs">Export .TXT</button>
+          <button onclick="runTranslate()" class="bg-sky-700 hover:bg-sky-800 text-white font-semibold px-4 py-1.5 rounded-md text-xs">Translate 6 Frames</button>
+          <button id="dlTransBtn" onclick="downloadText('bioforge_6frame_translation.txt', window._lastTransTxt)" class="hidden bg-slate-800 text-white font-medium px-3.5 py-1.5 rounded-md text-xs">Download .TXT</button>
         </div>
-        <div id="orfSummary" class="hidden p-3.5 rounded-md bg-blue-50/70 border border-blue-200 text-xs text-gray-800"></div>
+        <div id="orfSummary" class="hidden p-3.5 rounded-md bg-emerald-50 border border-emerald-200 text-xs text-slate-800"></div>
         <div id="framesOutput" class="space-y-2.5"></div>
       </section>
 
       <!-- 3. PCR PRIMER THERMODYNAMICS -->
-      <section id="tool-primer" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-4">
-        <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+      <section id="tool-primer" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-amber-600 space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
           <div>
-            <h2 class="text-base font-bold text-gray-900">PCR Primer Thermodynamics & Dimer Checker</h2>
-            <p class="text-xs text-gray-500">Assess salt-adjusted Tm, 3' GC clamp stability, and self-complementarity.</p>
+            <h2 class="text-base font-bold text-slate-900">3. PCR Primer Thermodynamics & Dimer Checker</h2>
+            <p class="text-xs text-slate-500">Assess salt-adjusted Tm, 3' GC clamp stability, and self-complementarity.</p>
           </div>
-          <button onclick="fwdPrimer.value='ATGGATTTATCTGCTCTTCGCG'; revPrimer.value='CGAAGAGCTTTCCATATTCTGC'; runPrimerTool()" class="px-3 py-1.5 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-xs font-medium">Load Sample Pair</button>
+          <button onclick="fwdPrimer.value='ATGGATTTATCTGCTCTTCGCG'; revPrimer.value='CGAAGAGCTTTCCATATTCTGC'; runPrimerTool()" class="px-3 py-1.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium">Load Sample Pair</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="text-xs font-medium text-gray-700 block mb-1">Forward Primer (5' → 3')</label>
-            <input type="text" id="fwdPrimer" placeholder="ATGGATTTATCTGCTCTTCGCG" class="w-full px-3 py-2 rounded-md border border-gray-300 font-mono text-xs uppercase focus:border-blue-600 outline-none" />
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Forward Primer (5' → 3')</label>
+            <input type="text" id="fwdPrimer" placeholder="ATGGATTTATCTGCTCTTCGCG" class="w-full px-3 py-2 rounded-md border border-slate-300 font-mono text-xs uppercase focus:border-amber-600 outline-none" />
           </div>
           <div>
-            <label class="text-xs font-medium text-gray-700 block mb-1">Reverse Primer (5' → 3')</label>
-            <input type="text" id="revPrimer" placeholder="CGAAGAGCTTTCCATATTCTGC" class="w-full px-3 py-2 rounded-md border border-gray-300 font-mono text-xs uppercase focus:border-blue-600 outline-none" />
+            <label class="text-xs font-semibold text-slate-700 block mb-1">Reverse Primer (5' → 3')</label>
+            <input type="text" id="revPrimer" placeholder="CGAAGAGCTTTCCATATTCTGC" class="w-full px-3 py-2 rounded-md border border-slate-300 font-mono text-xs uppercase focus:border-amber-600 outline-none" />
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <div class="flex items-center gap-1.5 text-xs">
-            <label class="font-medium text-gray-700">Monovalent Salt [Na+] mM:</label>
-            <input type="number" id="saltConc" value="50" min="1" max="1000" class="w-20 px-2.5 py-1.5 border border-gray-300 rounded-md font-mono text-xs" />
+            <label class="font-medium text-slate-700">Monovalent Salt [Na+] mM:</label>
+            <input type="number" id="saltConc" value="50" min="1" max="1000" class="w-20 px-2.5 py-1.5 border border-slate-300 rounded-md font-mono text-xs" />
           </div>
-          <button onclick="runPrimerTool()" class="bg-blue-700 hover:bg-blue-800 text-white font-medium px-4 py-1.5 rounded-md text-xs">Calculate</button>
-          <button id="dlPrimerBtn" onclick="downloadText('bioforge_primer_report.csv', window._lastPrimerCsv)" class="hidden border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md text-xs">Export Report .CSV</button>
+          <button onclick="runPrimerTool()" class="bg-amber-700 hover:bg-amber-800 text-white font-semibold px-4 py-1.5 rounded-md text-xs">Analyze Pair</button>
+          <button id="dlPrimerBtn" onclick="downloadText('bioforge_primer_report.csv', window._lastPrimerCsv)" class="hidden bg-slate-800 text-white font-medium px-3.5 py-1.5 rounded-md text-xs">Export Report .CSV</button>
         </div>
         <div id="primerResults" class="space-y-3"></div>
       </section>
 
       <!-- 4. DESEQ2 VOLCANO PLOTTER -->
-      <section id="tool-volcano" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-gray-200 pb-3">
+      <section id="tool-volcano" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-rose-600 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3">
           <div>
-            <h2 class="text-base font-bold text-gray-900">DESeq2 Differential Expression Volcano Plotter</h2>
-            <p class="text-xs text-gray-500">Required CSV/TSV headers: <code class="bg-gray-100 px-1 py-0.5 rounded font-mono text-[11px]">gene</code>, <code class="bg-gray-100 px-1 py-0.5 rounded font-mono text-[11px]">log2FoldChange</code>, <code class="bg-gray-100 px-1 py-0.5 rounded font-mono text-[11px]">padj</code>.</p>
+            <h2 class="text-base font-bold text-slate-900">4. DESeq2 Differential Expression Volcano Plotter</h2>
+            <p class="text-xs text-slate-500">Required CSV/TSV headers: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-[11px]">gene</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-[11px]">log2FoldChange</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-[11px]">padj</code>.</p>
           </div>
           <div class="flex gap-2">
-            <button onclick="loadSampleVolcano()" class="px-3 py-1.5 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-medium">Load Sample Dataset</button>
-            <label class="px-3 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-medium cursor-pointer">Upload CSV / TSV<input type="file" accept=".csv,.tsv,.txt" onchange="handleVolcanoUpload(this)" class="hidden" /></label>
+            <button onclick="loadSampleVolcano()" class="px-3 py-1.5 rounded-md border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold">Load Sample Dataset</button>
+            <label class="px-3 py-1.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">Upload CSV / TSV<input type="file" accept=".csv,.tsv,.txt" onchange="handleVolcanoUpload(this)" class="hidden" /></label>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-gray-50 p-3.5 rounded-md border border-gray-200 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-3.5 rounded-md border border-slate-200 text-xs">
           <div>
-            <label class="font-medium text-gray-700 flex justify-between"><span>|log2FC| Threshold</span><span id="fcValLabel" class="font-mono font-semibold text-blue-700">1.0</span></label>
-            <input type="range" id="fcSlider" min="0.2" max="4.0" step="0.1" value="1.0" oninput="fcValLabel.innerText=this.value; drawVolcano()" class="w-full mt-1.5 accent-blue-700" />
+            <label class="font-semibold text-slate-700 flex justify-between"><span>|log2FC| Threshold</span><span id="fcValLabel" class="font-mono font-bold text-emerald-700">1.0</span></label>
+            <input type="range" id="fcSlider" min="0.2" max="4.0" step="0.1" value="1.0" oninput="fcValLabel.innerText=this.value; drawVolcano()" class="w-full mt-1.5 accent-emerald-700" />
           </div>
           <div>
-            <label class="font-medium text-gray-700 flex justify-between"><span>Adjusted p-value (padj)</span><span id="pValLabel" class="font-mono font-semibold text-blue-700">0.05</span></label>
-            <select id="pSlider" onchange="pValLabel.innerText=this.value; drawVolcano()" class="w-full mt-1 px-2 py-1 border border-gray-300 rounded font-mono text-xs bg-white">
+            <label class="font-semibold text-slate-700 flex justify-between"><span>Adjusted p-value (padj)</span><span id="pValLabel" class="font-mono font-bold text-emerald-700">0.05</span></label>
+            <select id="pSlider" onchange="pValLabel.innerText=this.value; drawVolcano()" class="w-full mt-1 px-2 py-1 border border-slate-300 rounded font-mono text-xs bg-white">
               <option value="0.05" selected>0.05</option>
               <option value="0.01">0.01</option>
               <option value="0.001">0.001</option>
@@ -256,132 +259,132 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
             </select>
           </div>
           <div>
-            <label class="font-medium text-gray-700 block mb-1">Figure Title</label>
-            <input type="text" id="volcanoTitleInput" value="Differential Gene Expression (DESeq2)" oninput="drawVolcano()" class="w-full px-2.5 py-1 border border-gray-300 rounded text-xs bg-white" />
+            <label class="font-semibold text-slate-700 block mb-1">Figure Title</label>
+            <input type="text" id="volcanoTitleInput" value="Differential Gene Expression (DESeq2)" oninput="drawVolcano()" class="w-full px-2.5 py-1 border border-slate-300 rounded text-xs bg-white" />
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div id="volcanoCounts" class="font-medium text-gray-700"></div>
+          <div id="volcanoCounts" class="font-medium text-slate-700"></div>
           <div class="flex gap-2">
-            <button onclick="downloadVolcanoPng()" class="border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md">Export Figure (.PNG)</button>
-            <button onclick="downloadSigDegsCsv()" class="border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md">Export DEGs (.CSV)</button>
+            <button onclick="downloadVolcanoPng()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-3.5 py-1.5 rounded-md">Download PNG</button>
+            <button onclick="downloadSigDegsCsv()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-3.5 py-1.5 rounded-md">Export DEGs (.CSV)</button>
           </div>
         </div>
 
-        <div class="relative border border-gray-200 rounded-md p-2 bg-white flex justify-center overflow-x-auto">
+        <div class="relative border border-slate-200 rounded-md p-2 bg-white flex justify-center overflow-x-auto">
           <canvas id="volcanoCanvas" width="760" height="460" class="max-w-full h-auto cursor-crosshair"></canvas>
-          <div id="volcanoTooltip" class="hidden absolute pointer-events-none bg-gray-900 text-white font-mono text-[11px] px-2.5 py-1 rounded shadow"></div>
+          <div id="volcanoTooltip" class="hidden absolute pointer-events-none bg-slate-900 text-white font-mono text-[11px] px-2.5 py-1 rounded shadow"></div>
         </div>
       </section>
 
       <!-- 5. PAIRWISE ALIGNMENT -->
-      <section id="tool-align" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-4">
-        <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+      <section id="tool-align" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-indigo-600 space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
           <div>
-            <h2 class="text-base font-bold text-gray-900">Pairwise Sequence Alignment</h2>
-            <p class="text-xs text-gray-500">Dynamic programming Needleman-Wunsch (Global) & Smith-Waterman (Local) alignment.</p>
+            <h2 class="text-base font-bold text-slate-900">5. Pairwise Sequence Alignment</h2>
+            <p class="text-xs text-slate-500">Dynamic programming Needleman-Wunsch (Global) & Smith-Waterman (Local) alignment.</p>
           </div>
-          <button onclick="seqA.value='GATTACAGATTACA'; seqB.value='GCATGCUATTACA'; runAlignment()" class="px-3 py-1.5 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-xs font-medium">Load Sample</button>
+          <button onclick="seqA.value='GATTACAGATTACA'; seqB.value='GCATGCUATTACA'; runAlignment()" class="px-3 py-1.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium">Load Sample</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <textarea id="seqA" rows="3" placeholder="Sequence 1..." class="w-full p-3 rounded-md border border-gray-300 font-mono text-xs uppercase"></textarea>
-          <textarea id="seqB" rows="3" placeholder="Sequence 2..." class="w-full p-3 rounded-md border border-gray-300 font-mono text-xs uppercase"></textarea>
+          <textarea id="seqA" rows="3" placeholder="Sequence 1..." class="w-full p-3 rounded-md border border-slate-300 font-mono text-xs uppercase"></textarea>
+          <textarea id="seqB" rows="3" placeholder="Sequence 2..." class="w-full p-3 rounded-md border border-slate-300 font-mono text-xs uppercase"></textarea>
         </div>
         <div class="flex flex-wrap gap-2 items-center text-xs">
-          <select id="alignMode" class="px-3 py-1.5 rounded-md border border-gray-300 font-medium bg-white">
+          <select id="alignMode" class="px-3 py-1.5 rounded-md border border-slate-300 font-medium bg-slate-50">
             <option value="global">Global (Needleman-Wunsch)</option>
             <option value="local">Local (Smith-Waterman)</option>
           </select>
-          <button onclick="runAlignment()" class="bg-blue-700 hover:bg-blue-800 text-white font-medium px-4 py-1.5 rounded-md">Align</button>
-          <button id="dlAlignBtn" onclick="downloadText('bioforge_alignment.txt', window._lastAlignTxt)" class="hidden border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md">Export .TXT</button>
+          <button onclick="runAlignment()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-semibold px-4 py-1.5 rounded-md">Align Sequences</button>
+          <button id="dlAlignBtn" onclick="downloadText('bioforge_alignment.txt', window._lastAlignTxt)" class="hidden bg-slate-800 text-white font-medium px-3.5 py-1.5 rounded-md">Download .TXT</button>
         </div>
-        <pre id="alignOutput" class="hidden p-4 rounded-md border border-gray-200 bg-gray-50 text-gray-900 font-mono text-xs overflow-x-auto leading-relaxed"></pre>
+        <pre id="alignOutput" class="hidden p-4 rounded-md bg-slate-900 text-emerald-300 font-mono text-xs overflow-x-auto leading-relaxed"></pre>
       </section>
 
       <!-- 6. RESTRICTION DIGEST -->
-      <section id="tool-digest" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-4">
-        <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+      <section id="tool-digest" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-teal-600 space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
           <div>
-            <h2 class="text-base font-bold text-gray-900">Restriction Endonuclease Digest Simulator</h2>
-            <p class="text-xs text-gray-500">Identify cleavage coordinates and linear fragment sizes (bp).</p>
+            <h2 class="text-base font-bold text-slate-900">6. Restriction Endonuclease Digest Simulator</h2>
+            <p class="text-xs text-slate-500">Identify cleavage coordinates and linear fragment sizes (bp).</p>
           </div>
-          <button onclick="digestSeq.value='ATGGGAATTCGCTAGCTAGGATCCGCTAGCAAGCTTCGATCGATCGCGGCCGCATCGAT'; runDigest()" class="px-3 py-1.5 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-xs font-medium">Load MCS Sample</button>
+          <button onclick="digestSeq.value='ATGGGAATTCGCTAGCTAGGATCCGCTAGCAAGCTTCGATCGATCGCGGCCGCATCGAT'; runDigest()" class="px-3 py-1.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium">Load MCS Sample</button>
         </div>
-        <textarea id="digestSeq" rows="4" placeholder="Paste nucleotide sequence..." class="w-full p-3 rounded-md border border-gray-300 font-mono text-xs uppercase"></textarea>
+        <textarea id="digestSeq" rows="4" placeholder="Paste nucleotide sequence..." class="w-full p-3 rounded-md border border-slate-300 font-mono text-xs uppercase"></textarea>
         <div class="flex gap-2">
-          <button onclick="runDigest()" class="bg-blue-700 hover:bg-blue-800 text-white font-medium px-4 py-1.5 rounded-md text-xs">Simulate Digest</button>
-          <button id="dlDigestBtn" onclick="downloadText('bioforge_restriction_digest.csv', window._lastDigestCsv)" class="hidden border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md text-xs">Export .CSV</button>
+          <button onclick="runDigest()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-4 py-1.5 rounded-md text-xs">Simulate Digest</button>
+          <button id="dlDigestBtn" onclick="downloadText('bioforge_restriction_digest.csv', window._lastDigestCsv)" class="hidden bg-slate-800 text-white font-medium px-3.5 py-1.5 rounded-md text-xs">Export .CSV</button>
         </div>
         <div id="digestOutput" class="overflow-x-auto"></div>
       </section>
 
       <!-- 7. WET-LAB CALCULATOR -->
-      <section id="tool-labcalc" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-5">
-        <div class="border-b border-gray-200 pb-3">
-          <h2 class="text-base font-bold text-gray-900">PCR Master-Mix & Stock Dilution Calculator</h2>
-          <p class="text-xs text-gray-500">Reaction setup including a 10% pipetting dead-volume allowance.</p>
+      <section id="tool-labcalc" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-slate-700 space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <h2 class="text-base font-bold text-slate-900">7. PCR Master-Mix & Stock Dilution Calculator</h2>
+          <p class="text-xs text-slate-500">Reaction setup including a 10% pipetting dead-volume allowance.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="p-4 rounded-md border border-gray-200 bg-gray-50 space-y-3 text-xs">
-            <h3 class="font-semibold text-gray-900">PCR Reaction Master Mix</h3>
+          <div class="p-4 rounded-md border border-slate-200 bg-slate-50 space-y-3 text-xs">
+            <h3 class="font-bold text-slate-900">PCR Reaction Master Mix</h3>
             <div class="grid grid-cols-2 gap-2">
-              <div><label class="font-medium text-gray-700">Samples (N)</label><input type="number" id="pcrSamples" value="10" min="1" oninput="calcPcrMix()" class="w-full mt-1 px-2.5 py-1.5 border border-gray-300 rounded bg-white font-mono" /></div>
-              <div><label class="font-medium text-gray-700">Volume / Rxn (µL)</label><input type="number" id="pcrVol" value="25" min="5" oninput="calcPcrMix()" class="w-full mt-1 px-2.5 py-1.5 border border-gray-300 rounded bg-white font-mono" /></div>
+              <div><label class="font-medium text-slate-700">Samples (N)</label><input type="number" id="pcrSamples" value="10" min="1" oninput="calcPcrMix()" class="w-full mt-1 px-2.5 py-1.5 border border-slate-300 rounded bg-white font-mono" /></div>
+              <div><label class="font-medium text-slate-700">Volume / Rxn (µL)</label><input type="number" id="pcrVol" value="25" min="5" oninput="calcPcrMix()" class="w-full mt-1 px-2.5 py-1.5 border border-slate-300 rounded bg-white font-mono" /></div>
             </div>
-            <div id="pcrMixTable" class="bg-white rounded border border-gray-200 p-2.5"></div>
-            <button onclick="downloadText('bioforge_pcr_mastermix.csv', window._lastPcrCsv)" class="w-full border border-gray-300 bg-white hover:bg-gray-100 text-gray-800 font-medium py-1.5 rounded-md">Export Table (.CSV)</button>
+            <div id="pcrMixTable" class="bg-white rounded border border-slate-200 p-2.5"></div>
+            <button onclick="downloadText('bioforge_pcr_mastermix.csv', window._lastPcrCsv)" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-1.5 rounded-md">Export Table (.CSV)</button>
           </div>
 
-          <div class="p-4 rounded-md border border-gray-200 bg-gray-50 space-y-3 text-xs">
-            <h3 class="font-semibold text-gray-900">Stock Dilution (C1 × V1 = C2 × V2)</h3>
+          <div class="p-4 rounded-md border border-slate-200 bg-slate-50 space-y-3 text-xs">
+            <h3 class="font-bold text-slate-900">Stock Dilution (C1 × V1 = C2 × V2)</h3>
             <div class="grid grid-cols-3 gap-2">
-              <div><label class="font-medium text-gray-700">Stock (C1)</label><input type="number" id="c1Val" value="100" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border border-gray-300 rounded bg-white font-mono" /></div>
-              <div><label class="font-medium text-gray-700">Target (C2)</label><input type="number" id="c2Val" value="10" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border border-gray-300 rounded bg-white font-mono" /></div>
-              <div><label class="font-medium text-gray-700">Final Vol (µL)</label><input type="number" id="v2Val" value="50" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border border-gray-300 rounded bg-white font-mono" /></div>
+              <div><label class="font-medium text-slate-700">Stock (C1)</label><input type="number" id="c1Val" value="100" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border border-slate-300 rounded bg-white font-mono" /></div>
+              <div><label class="font-medium text-slate-700">Target (C2)</label><input type="number" id="c2Val" value="10" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border border-slate-300 rounded bg-white font-mono" /></div>
+              <div><label class="font-medium text-slate-700">Final Vol (µL)</label><input type="number" id="v2Val" value="50" oninput="calcDilution()" class="w-full mt-1 px-2 py-1.5 border border-slate-300 rounded bg-white font-mono" /></div>
             </div>
-            <div id="dilutionResult" class="p-3 rounded border border-blue-200 bg-blue-50 text-blue-950 font-mono text-xs"></div>
+            <div id="dilutionResult" class="p-3 rounded border border-slate-700 bg-slate-800 text-emerald-300 font-mono text-xs"></div>
           </div>
         </div>
       </section>
 
       <!-- 8. CODON USAGE -->
-      <section id="tool-codon" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-4">
-        <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+      <section id="tool-codon" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-cyan-600 space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
           <div>
-            <h2 class="text-base font-bold text-gray-900">Codon Usage Frequency Analyzer</h2>
-            <p class="text-xs text-gray-500">Input coding sequence (CDS) starting at reading frame +1.</p>
+            <h2 class="text-base font-bold text-slate-900">8. Codon Usage Frequency Analyzer</h2>
+            <p class="text-xs text-slate-500">Input coding sequence (CDS) starting at reading frame +1.</p>
           </div>
-          <button onclick="codonSeq.value='ATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAGGAAACATTTTCAGACCTATGGAAACTACTTCCTGAAAACAACGTTCTGTCCCCCTTGCCGTCCCAAGCAATGGATGATTTGATGCTGTCCCCGGACGATATTGAACAATGGTTCACTGAAGACCCAGGTCCAGATGAAGCTCCCAGAATGCCAGAGGCTGCTCCCCCCGTGGCCCCTGCACCAGCAGCTCCTACACCGGCGGCCCCTGCACCAGCCCCCTCCTGGCCCCTGTCATCTTCTGTCCCTTCCCAGAAAACCTACCAGGGCAGCTACGGTTTCCGTCTGGGCTTCTTGCATTCTGGGACAGCCAAGTCTGTGACTTGCACGTACTCCCCTGCCCTCAACAAGATGTTTTGCCAACTGGCCAAGACCTGCCCTGTGCAGCTGTGGGTTGATTCCACACCCCCGCCCGGCACCCGCGTCCGCGCCATGGCCATCTACAAGCAGTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAGCGATGGTCTGGCCCCTCCTCAGCATCTTATCCGAGTGGAAGGAAATTTGCGTGTGGAGTATTTGGATGACAGAAACACTTTTCGACATAGTGTGGTGGTGCCCTATGAGCCGCCTGAGGTTGGCTCTGACTGTACCACCATCCACTACAACTACATGTGTAACAGTTCCTGCATGGGCGGCATGAACCGGAGGCCCATCCTCACCATCATCACACTGGAAGACTCCAGTGGTAATCTACTGGGACGGAACAGCTTTGAGGTGCGTGTTTGTGCCTGTCCTGGGAGAGACCGGCGCACAGAGGAAGAGAATCTCCGCAAGAAAGGGGAGCCTCACCACGAGCTGCCCCCAGGGAGCACTAAGCGAGCACTGCCCAACAACACCAGCTCCTCTCCCCAGCCAAAGAAGAAACCACTGGATGGAGAATATTTCACCCTTCAGATCCGTGGGCGTGAGCGCTTCGAGATGTTCCGAGAGCTGAATGAGGCCTTGGAACTCAAGGATGCCCAGGCTGGGAAGGAGCCAGGGGGGAGCAGGGCTCACTCCAGCCACCTGAAGTCCAAAAAGGGTCAGTCTACCTCCCGCCATAAAAAACTCATGTTCAAGACAGAAGGGCCTGACTCAGACTGA'; runCodonTool()" class="px-3 py-1.5 rounded-md border border-gray-300 bg-white hover:bg-gray-50 text-xs font-medium">Load Sample CDS</button>
+          <button onclick="codonSeq.value='ATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAGGAAACATTTTCAGACCTATGGAAACTACTTCCTGAAAACAACGTTCTGTCCCCCTTGCCGTCCCAAGCAATGGATGATTTGATGCTGTCCCCGGACGATATTGAACAATGGTTCACTGAAGACCCAGGTCCAGATGAAGCTCCCAGAATGCCAGAGGCTGCTCCCCCCGTGGCCCCTGCACCAGCAGCTCCTACACCGGCGGCCCCTGCACCAGCCCCCTCCTGGCCCCTGTCATCTTCTGTCCCTTCCCAGAAAACCTACCAGGGCAGCTACGGTTTCCGTCTGGGCTTCTTGCATTCTGGGACAGCCAAGTCTGTGACTTGCACGTACTCCCCTGCCCTCAACAAGATGTTTTGCCAACTGGCCAAGACCTGCCCTGTGCAGCTGTGGGTTGATTCCACACCCCCGCCCGGCACCCGCGTCCGCGCCATGGCCATCTACAAGCAGTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAGCGATGGTCTGGCCCCTCCTCAGCATCTTATCCGAGTGGAAGGAAATTTGCGTGTGGAGTATTTGGATGACAGAAACACTTTTCGACATAGTGTGGTGGTGCCCTATGAGCCGCCTGAGGTTGGCTCTGACTGTACCACCATCCACTACAACTACATGTGTAACAGTTCCTGCATGGGCGGCATGAACCGGAGGCCCATCCTCACCATCATCACACTGGAAGACTCCAGTGGTAATCTACTGGGACGGAACAGCTTTGAGGTGCGTGTTTGTGCCTGTCCTGGGAGAGACCGGCGCACAGAGGAAGAGAATCTCCGCAAGAAAGGGGAGCCTCACCACGAGCTGCCCCCAGGGAGCACTAAGCGAGCACTGCCCAACAACACCAGCTCCTCTCCCCAGCCAAAGAAGAAACCACTGGATGGAGAATATTTCACCCTTCAGATCCGTGGGCGTGAGCGCTTCGAGATGTTCCGAGAGCTGAATGAGGCCTTGGAACTCAAGGATGCCCAGGCTGGGAAGGAGCCAGGGGGGAGCAGGGCTCACTCCAGCCACCTGAAGTCCAAAAAGGGTCAGTCTACCTCCCGCCATAAAAAACTCATGTTCAAGACAGAAGGGCCTGACTCAGACTGA'; runCodonTool()" class="px-3 py-1.5 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium">Load Sample CDS</button>
         </div>
-        <textarea id="codonSeq" rows="4" placeholder="Paste coding sequence..." class="w-full p-3 rounded-md border border-gray-300 font-mono text-xs uppercase"></textarea>
+        <textarea id="codonSeq" rows="4" placeholder="Paste coding sequence..." class="w-full p-3 rounded-md border border-slate-300 font-mono text-xs uppercase"></textarea>
         <div class="flex gap-2">
-          <button onclick="runCodonTool()" class="bg-blue-700 hover:bg-blue-800 text-white font-medium px-4 py-1.5 rounded-md text-xs">Compute Frequencies</button>
-          <button id="dlCodonBtn" onclick="downloadText('bioforge_codon_usage.csv', window._lastCodonCsv)" class="hidden border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium px-3.5 py-1.5 rounded-md text-xs">Export .CSV</button>
+          <button onclick="runCodonTool()" class="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold px-4 py-1.5 rounded-md text-xs">Compute Frequencies</button>
+          <button id="dlCodonBtn" onclick="downloadText('bioforge_codon_usage.csv', window._lastCodonCsv)" class="hidden bg-slate-800 text-white font-medium px-3.5 py-1.5 rounded-md text-xs">Export .CSV</button>
         </div>
         <div id="codonOutput" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2"></div>
       </section>
 
       <!-- DOCUMENTATION & PRIVACY -->
-      <section id="tool-about" class="tool-sec hidden bg-white p-6 rounded-lg border border-gray-200 space-y-4 text-xs leading-relaxed text-gray-600">
-        <h2 class="text-base font-bold text-gray-900">Methodology & Data Privacy</h2>
-        <p><strong class="text-gray-900">BioForge</strong> provides deterministic, client-side bioinformatics utilities for sequence validation, oligonucleotide thermodynamics, and transcriptomic visualization.</p>
-        <h3 class="text-sm font-semibold text-gray-900 pt-1">Zero-Upload Client Architecture</h3>
+      <section id="tool-about" class="tool-sec hidden bg-white p-6 rounded-lg border border-slate-200 border-t-4 border-t-slate-800 space-y-4 text-xs leading-relaxed text-slate-600">
+        <h2 class="text-base font-bold text-slate-900">Methodology & Data Privacy</h2>
+        <p><strong class="text-slate-900">BioForge</strong> provides deterministic, client-side bioinformatics utilities for sequence validation, oligonucleotide thermodynamics, and transcriptomic visualization.</p>
+        <h3 class="text-sm font-bold text-slate-900 pt-1">Zero-Upload Client Architecture</h3>
         <p>All sequence parsing, dynamic programming alignments, and DESeq2 expression plots execute directly within your browser's JavaScript runtime. No sequences, experimental metadata, or uploaded files are transmitted to external servers.</p>
-        <h3 class="text-sm font-semibold text-gray-900 pt-1">Maintainer</h3>
-        <p>Maintained by <strong class="text-gray-900">Ahmed Faraz</strong> (Department of Bioinformatics, Islamabad). Source repository: <a href="https://github.com/newOne-star-bio" target="_blank" class="text-blue-700 underline">github.com/newOne-star-bio</a>.</p>
+        <h3 class="text-sm font-bold text-slate-900 pt-1">Maintainer</h3>
+        <p>Maintained by <strong class="text-slate-900">Ahmed Faraz</strong> (Department of Bioinformatics, Islamabad). Source repository: <a href="https://github.com/newOne-star-bio" target="_blank" class="text-emerald-700 font-semibold underline">github.com/newOne-star-bio</a>.</p>
       </section>
 
     </main>
   </div>
 
-  <footer class="bg-white border-t border-gray-200 text-gray-500 text-xs py-4 mt-10">
+  <footer class="bg-slate-800 border-t border-slate-700 text-slate-400 text-xs py-4 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
-      <span>BioForge Computational Biology Workbench</span>
+      <span>© 2026 <strong class="text-slate-200">BioForge</strong> — Computational Biology Workbench</span>
       <div class="flex gap-4">
-        <button onclick="openTool('home')" class="hover:text-gray-900">Utilities</button>
-        <button onclick="openTool('about')" class="hover:text-gray-900">Privacy & Methodology</button>
+        <button onclick="openTool('home')" class="hover:text-white">Utilities</button>
+        <button onclick="openTool('about')" class="hover:text-white">Privacy & Methodology</button>
       </div>
     </div>
   </footer>
@@ -399,8 +402,8 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
       document.getElementById(`tool-${id}`).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.className = b.dataset.nav === id
-          ? "nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 flex items-center justify-between"
-          : "nav-btn w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-gray-700 hover:bg-gray-50 flex items-center justify-between";
+          ? "nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border-l-2 border-emerald-600 flex items-center justify-between"
+          : "nav-btn w-full text-left px-3 py-2 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between";
       });
       if (id === 'volcano' && !window._volcanoData) loadSampleVolcano();
       if (id === 'labcalc') { calcPcrMix(); calcDilution(); }
@@ -462,7 +465,7 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
       if (!recs.length) return alert("Please enter valid FASTA sequence.");
       const op = fastaOp.value;
       let outFasta = "", csv = "Header,Length_bp,GC_Percent,AT_Percent,MW_kDa\n";
-      let html = `<table class="w-full text-xs border border-gray-200 rounded-md overflow-hidden"><thead class="bg-gray-100 text-gray-700 border-b border-gray-200"><tr><th class="p-2.5 text-left font-semibold">Record Header</th><th class="p-2.5 font-semibold">Length (bp)</th><th class="p-2.5 font-semibold">GC %</th><th class="p-2.5 font-semibold">AT %</th><th class="p-2.5 font-semibold">dsDNA MW (kDa)</th></tr></thead><tbody>`;
+      let html = `<table class="w-full text-xs border border-slate-200 rounded-md overflow-hidden"><thead class="bg-slate-800 text-white"><tr><th class="p-2.5 text-left font-semibold">Record Header</th><th class="p-2.5 font-semibold">Length (bp)</th><th class="p-2.5 font-semibold">GC %</th><th class="p-2.5 font-semibold">AT %</th><th class="p-2.5 font-semibold">dsDNA MW (kDa)</th></tr></thead><tbody>`;
       for (const r of recs) {
         const s = r.seq;
         const gc = (s.match(/[GC]/g) || []).length;
@@ -470,7 +473,7 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
         const gcPct = ((gc / s.length) * 100).toFixed(2);
         const atPct = ((at / s.length) * 100).toFixed(2);
         const mw = ((s.length * 617.96 + 36.04) / 1000).toFixed(2);
-        html += `<tr class="border-b border-gray-100 hover:bg-gray-50"><td class="p-2.5 font-mono font-medium text-gray-900">${r.header}</td><td class="p-2.5 text-center font-mono">${s.length}</td><td class="p-2.5 text-center font-mono font-semibold text-blue-700">${gcPct}%</td><td class="p-2.5 text-center font-mono">${atPct}%</td><td class="p-2.5 text-center font-mono">${mw}</td></tr>`;
+        html += `<tr class="border-b border-slate-100 hover:bg-slate-50"><td class="p-2.5 font-mono font-medium text-slate-900">${r.header}</td><td class="p-2.5 text-center font-mono">${s.length}</td><td class="p-2.5 text-center font-mono font-bold text-emerald-700">${gcPct}%</td><td class="p-2.5 text-center font-mono">${atPct}%</td><td class="p-2.5 text-center font-mono">${mw}</td></tr>`;
         csv += `"${r.header}",${s.length},${gcPct},${atPct},${mw}\n`;
         let trans = s;
         if (op === 'revcomp') trans = revComp(s);
@@ -515,12 +518,12 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
         const matches = f.aa.match(/M[^*]*(?=\*|$)/g) || [];
         for (const m of matches) { if (m.length > bestOrf.length) { bestOrf = m; bestFrame = f.label; } }
         txtOut += `>${f.label}\n${f.aa}\n\n`;
-        const colored = f.aa.replace(/M/g, '<span class="bg-emerald-100 text-emerald-900 font-semibold px-0.5 rounded">M</span>').replace(/\*/g, '<span class="bg-rose-100 text-rose-800 font-semibold px-0.5 rounded">*</span>');
-        return `<div class="p-3 rounded-md border border-gray-200 bg-gray-50"><div class="text-[11px] font-mono font-semibold text-gray-600 mb-1">${f.label} (${f.aa.length} aa)</div><div class="font-mono text-xs text-gray-800 break-all leading-relaxed">${colored}</div></div>`;
+        const colored = f.aa.replace(/M/g, '<span class="bg-emerald-500 text-slate-950 font-bold px-0.5 rounded">M</span>').replace(/\*/g, '<span class="bg-rose-500 text-white font-bold px-0.5 rounded">*</span>');
+        return `<div class="p-3 rounded-md bg-slate-900 text-slate-200"><div class="text-[11px] font-mono font-semibold text-emerald-400 mb-1">${f.label} (${f.aa.length} aa)</div><div class="font-mono text-xs break-all leading-relaxed">${colored}</div></div>`;
       }).join('');
       orfSummary.classList.remove('hidden');
       orfSummary.innerHTML = bestOrf
-        ? `<strong>Longest Open Reading Frame (ORF):</strong> ${bestOrf.length} aa (${bestOrf.length * 3} bp) in <strong>${bestFrame}</strong><br><span class="font-mono text-[11px] break-all text-gray-700 mt-1 block">${bestOrf}*</span>`
+        ? `<strong>Longest Open Reading Frame (ORF):</strong> ${bestOrf.length} aa (${bestOrf.length * 3} bp) in <strong>${bestFrame}</strong><br><span class="font-mono text-[11px] break-all text-slate-700 mt-1 block">${bestOrf}*</span>`
         : "No Start (M) codon detected across reading frames.";
       dlTransBtn.classList.remove('hidden');
       window._lastTransTxt = txtOut;
@@ -551,18 +554,18 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
       let csv = "Primer,Sequence,Length_bp,GC_Percent,Salt_Adjusted_Tm_C,GC_Clamp,Self_Dimer\n";
       let html = list.map(p => {
         csv += `${p.name},${p.seq},${p.len},${p.gcPct},${p.tm},"${p.clampStatus}","${p.selfDimer}"\n`;
-        return `<div class="p-3.5 rounded-md border border-gray-200 bg-gray-50 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-          <div class="col-span-2 sm:col-span-2"><strong class="text-gray-900">${p.name}</strong><p class="font-mono text-[11px] text-blue-700 break-all mt-0.5">${p.seq}</p></div>
-          <div><span class="text-gray-500 block">Length / GC%</span><span class="font-mono font-medium">${p.len} bp / ${p.gcPct}%</span></div>
-          <div><span class="text-gray-500 block">Annealing Tm</span><strong class="font-mono text-sm text-gray-900">${p.tm} °C</strong></div>
-          <div><span class="text-gray-500 block">3' Stability</span><span class="text-[11px] text-gray-700">${p.clampStatus}<br>${p.selfDimer}</span></div>
+        return `<div class="p-3.5 rounded-md border border-slate-200 bg-slate-50 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+          <div class="col-span-2 sm:col-span-2"><strong class="text-slate-900">${p.name}</strong><p class="font-mono text-[11px] text-amber-800 break-all mt-0.5">${p.seq}</p></div>
+          <div><span class="text-slate-500 block">Length / GC%</span><span class="font-mono font-semibold">${p.len} bp / ${p.gcPct}%</span></div>
+          <div><span class="text-slate-500 block">Annealing Tm</span><strong class="font-mono text-sm text-emerald-700">${p.tm} °C</strong></div>
+          <div><span class="text-slate-500 block">3' Stability</span><span class="text-[11px] text-slate-700">${p.clampStatus}<br>${p.selfDimer}</span></div>
         </div>`;
       }).join('');
       if (f && r) {
         const diff = Math.abs(f.tm - r.tm).toFixed(1);
         const recTa = (Math.min(f.tm, r.tm) - 3).toFixed(1);
-        html += `<div class="p-3 rounded-md bg-blue-50/70 border border-blue-200 text-xs text-gray-800">
-          <strong>Pair Metrics:</strong> ΔTm = <span class="font-mono font-semibold">${diff} °C</span> ${diff <= 3 ? '(Matched)' : '(> 3°C spread)'}  •  Recommended Annealing Temp (Ta): <span class="font-mono font-semibold">~${recTa} °C</span>
+        html += `<div class="p-3 rounded-md bg-emerald-50 border border-emerald-200 text-xs text-slate-800">
+          <strong>Pair Metrics:</strong> ΔTm = <span class="font-mono font-bold">${diff} °C</span> ${diff <= 3 ? '(Matched)' : '(> 3°C spread)'}  •  Recommended Annealing Temp (Ta): <span class="font-mono font-bold text-emerald-800">~${recTa} °C</span>
         </div>`;
       }
       primerResults.innerHTML = html;
@@ -631,10 +634,10 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
       const toX = x => pad.l + ((x + maxX) / (2 * maxX)) * (W - pad.l - pad.r);
       const toY = y => H - pad.b - (y / maxY) * (H - pad.t - pad.b);
 
-      ctx.strokeStyle = "#d1d5db"; ctx.lineWidth = 1;
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
       ctx.strokeRect(pad.l, pad.t, W - pad.l - pad.r, H - pad.t - pad.b);
 
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = "#6b7280";
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = "#64748b";
       ctx.beginPath(); ctx.moveTo(toX(fcCut), pad.t); ctx.lineTo(toX(fcCut), H - pad.b); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(toX(-fcCut), pad.t); ctx.lineTo(toX(-fcCut), H - pad.b); ctx.stroke();
       if (negLogCut <= maxY) {
@@ -647,23 +650,23 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
       for (const p of pts) {
         const cx = toX(p.lfc), cy = toY(p.y);
         window._plottedPts.push({ ...p, cx, cy });
-        if (p.cat === "UP") { ctx.fillStyle = "#dc2626"; up++; }
-        else if (p.cat === "DOWN") { ctx.fillStyle = "#1d4ed8"; down++; }
-        else { ctx.fillStyle = "#9ca3af"; ns++; }
-        ctx.beginPath(); ctx.arc(cx, cy, p.cat === "NS" ? 3.2 : 4.4, 0, Math.PI * 2); ctx.fill();
+        if (p.cat === "UP") { ctx.fillStyle = "#e11d48"; up++; }
+        else if (p.cat === "DOWN") { ctx.fillStyle = "#0284c7"; down++; }
+        else { ctx.fillStyle = "#94a3b8"; ns++; }
+        ctx.beginPath(); ctx.arc(cx, cy, p.cat === "NS" ? 3.2 : 4.5, 0, Math.PI * 2); ctx.fill();
         if (p.cat !== "NS" && pts.length <= 120) {
-          ctx.fillStyle = "#111827"; ctx.font = "500 10px Inter, sans-serif";
+          ctx.fillStyle = "#0f172a"; ctx.font = "600 10px Inter, sans-serif";
           ctx.fillText(p.gene, cx + 6, cy + 3);
         }
       }
 
-      ctx.fillStyle = "#111827"; ctx.font = "600 14px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = "#0f172a"; ctx.font = "700 14px Inter, sans-serif"; ctx.textAlign = "center";
       ctx.fillText(volcanoTitleInput.value || "Volcano Plot", W / 2, 28);
-      ctx.font = "500 12px Inter, sans-serif";
+      ctx.font = "600 12px Inter, sans-serif";
       ctx.fillText("log2 Fold Change", W / 2, H - 15);
       ctx.save(); ctx.translate(18, H / 2); ctx.rotate(-Math.PI / 2); ctx.fillText("-log10 (adjusted p-value)", 0, 0); ctx.restore();
 
-      volcanoCounts.innerHTML = `<span class="text-red-700 font-semibold">Upregulated: ${up}</span>  |  <span class="text-blue-700 font-semibold">Downregulated: ${down}</span>  |  <span class="text-gray-500">Unchanged: ${ns}</span>`;
+      volcanoCounts.innerHTML = `<span class="text-rose-600 font-bold">▲ Upregulated: ${up}</span>  |  <span class="text-sky-700 font-bold">▼ Downregulated: ${down}</span>  |  <span class="text-slate-500">Unchanged: ${ns}</span>`;
     }
 
     volcanoCanvas.addEventListener('mousemove', (e) => {
@@ -749,7 +752,7 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
         ["SmaI","CCCGGG",3],["KpnI","GGTACC",5],["SacI","GAGCTC",5],["TaqI","TCGA",1]
       ];
       let csv = "Enzyme,Recognition_Site,Cuts_Count,Cut_Positions_bp,Fragment_Sizes_bp\n";
-      let html = `<table class="w-full text-xs border border-gray-200 rounded-md overflow-hidden"><thead class="bg-gray-100 text-gray-700 border-b border-gray-200"><tr><th class="p-2.5 text-left font-semibold">Enzyme</th><th class="p-2.5 font-semibold">Site</th><th class="p-2.5 font-semibold">Cuts</th><th class="p-2.5 font-semibold">Cut Coordinates (bp)</th><th class="p-2.5 font-semibold">Linear Fragments (bp)</th></tr></thead><tbody>`;
+      let html = `<table class="w-full text-xs border border-slate-200 rounded-md overflow-hidden"><thead class="bg-slate-800 text-white"><tr><th class="p-2.5 text-left font-semibold">Enzyme</th><th class="p-2.5 font-semibold">Site</th><th class="p-2.5 font-semibold">Cuts</th><th class="p-2.5 font-semibold">Cut Coordinates (bp)</th><th class="p-2.5 font-semibold">Linear Fragments (bp)</th></tr></thead><tbody>`;
       for (const [enz, site, offset] of enzymes) {
         const cuts = [];
         let idx = s.indexOf(site);
@@ -759,7 +762,7 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
           const frags = [];
           for (let k = 1; k < pts.length; k++) frags.push(pts[k] - pts[k-1]);
           frags.sort((a,b) => b - a);
-          html += `<tr class="border-b border-gray-100"><td class="p-2.5 font-semibold text-gray-900">${enz}</td><td class="p-2.5 text-center font-mono">${site}</td><td class="p-2.5 text-center font-mono text-blue-700 font-semibold">${cuts.length}</td><td class="p-2.5 text-center font-mono">${cuts.join(', ')}</td><td class="p-2.5 text-center font-mono">${frags.join(' bp, ')} bp</td></tr>`;
+          html += `<tr class="border-b border-slate-100"><td class="p-2.5 font-bold text-slate-900">${enz}</td><td class="p-2.5 text-center font-mono">${site}</td><td class="p-2.5 text-center font-mono text-teal-700 font-bold">${cuts.length}</td><td class="p-2.5 text-center font-mono">${cuts.join(', ')}</td><td class="p-2.5 text-center font-mono">${frags.join(' bp, ')} bp</td></tr>`;
           csv += `${enz},${site},${cuts.length},"${cuts.join(';')}","${frags.join(';')}"\n`;
         }
       }
@@ -783,7 +786,7 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
       pcrMixTable.innerHTML = items.map(([name, one]) => {
         const tot = (one * mult).toFixed(1);
         csv += `"${name}",${one.toFixed(2)},${tot}\n`;
-        return `<div class="flex justify-between py-1.5 border-b border-gray-100 last:border-0"><span>${name}</span><span class="font-mono">${one.toFixed(1)} µL → <strong class="text-blue-700">${tot} µL</strong></span></div>`;
+        return `<div class="flex justify-between py-1.5 border-b border-slate-100 last:border-0"><span>${name}</span><span class="font-mono">${one.toFixed(1)} µL → <strong class="text-emerald-700">${tot} µL</strong></span></div>`;
       }).join('');
       window._lastPcrCsv = csv;
     }
@@ -810,9 +813,9 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
       codonOutput.innerHTML = Object.keys(CODON_TABLE).map(c => {
         const cnt = counts[c] || 0, pct = total ? ((cnt / total) * 100).toFixed(1) : "0.0";
         csv += `${c},${CODON_TABLE[c]},${cnt},${pct}\n`;
-        return `<div class="p-2 rounded border ${cnt > 0 ? 'bg-blue-50/60 border-blue-200' : 'bg-gray-50 border-gray-200 opacity-60'} text-center">
-          <div class="font-mono font-semibold text-xs text-gray-900">${c} <span class="text-blue-700">(${CODON_TABLE[c]})</span></div>
-          <div class="font-mono text-[11px] text-gray-600 mt-0.5">${cnt} (${pct}%)</div>
+        return `<div class="p-2 rounded border ${cnt > 0 ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200 opacity-60'} text-center">
+          <div class="font-mono font-bold text-xs text-slate-900">${c} <span class="text-emerald-700">(${CODON_TABLE[c]})</span></div>
+          <div class="font-mono text-[11px] text-slate-600 mt-0.5">${cnt} (${pct}%)</div>
         </div>`;
       }).join('');
       dlCodonBtn.classList.remove('hidden');
