@@ -862,7 +862,14 @@ const _apiCache = {};
         volcanoTooltip.classList.remove('hidden');
       } else volcanoTooltip.classList.add('hidden');
     });
-
+volcanoCanvas.addEventListener('click', (e) => {
+      if (!window._plottedPts) return;
+      const rect = volcanoCanvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (760 / rect.width);
+      const my = (e.clientY - rect.top) * (470 / rect.height);
+      const hit = window._plottedPts.find(p => Math.hypot(p.cx - mx, p.cy - my) < 7);
+      if (hit && hit.gene) lookupGeneInfo(hit.gene);
+    });
     function downloadVolcanoPng() {
       const a = document.createElement('a');
       a.href = volcanoCanvas.toDataURL('image/png');
