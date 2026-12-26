@@ -867,8 +867,15 @@ volcanoCanvas.addEventListener('click', (e) => {
       const rect = volcanoCanvas.getBoundingClientRect();
       const mx = (e.clientX - rect.left) * (760 / rect.width);
       const my = (e.clientY - rect.top) * (470 / rect.height);
-      const hit = window._plottedPts.find(p => Math.hypot(p.cx - mx, p.cy - my) < 7);
-      if (hit && hit.gene) lookupGeneInfo(hit.gene);
+      let best = null, minDist = 14;
+      for (const p of window._plottedPts) {
+        const d = Math.hypot(p.cx - mx, p.cy - my);
+        if (d < minDist) { minDist = d; best = p; }
+      }
+      if (best && best.gene) {
+        lookupGeneInfo(best.gene);
+        document.getElementById('geneQueryInput').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
     function downloadVolcanoPng() {
       const a = document.createElement('a');
