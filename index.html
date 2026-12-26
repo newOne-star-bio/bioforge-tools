@@ -729,7 +729,9 @@ async function fetchNcbiFasta() {
       const fcCut = parseFloat(fcSlider.value), pCut = parseFloat(pSlider.value);
       const negLogCut = -Math.log10(pCut);
       const canvas = document.getElementById('volcanoCanvas'), ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height, pad = { l: 68, r: 30, t: 58, b: 56 };
+    const W = 760, H = 470, dpr = Math.max(window.devicePixelRatio || 1, 2), pad = { l: 68, r: 30, t: 58, b: 56 };
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
 
       let maxX = 4, maxY = 15;
