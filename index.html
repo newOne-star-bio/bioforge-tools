@@ -1222,12 +1222,21 @@ volcanoCanvas.addEventListener('click', (e) => {
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
+    const txt = (btn.innerText || '').toLowerCase();
+    if (txt.includes('80-test') || txt.includes('verification tests')) {
+      setTimeout(() => {
+        const qa = document.getElementById('qaSuiteOutput');
+        if (qa) qa.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+      return;
+    }
     const sec = btn.closest('section');
     if (!sec || sec.id === 'tool-volcano') return;
+    if (txt.includes('load sample') || txt.includes('clear') || txt.includes('download') || txt.includes('export') || txt.includes('copy')) return;
     setTimeout(() => {
       const out = Array.from(sec.querySelectorAll('[id$="Table"], [id$="Output"], [id$="List"], [id$="Map"], [id$="Result"]')).find(el => !el.classList.contains('hidden') && el.innerHTML.trim() !== '');
-      if (out) out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 120);
+      if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
   });
   </script>
 </body>
