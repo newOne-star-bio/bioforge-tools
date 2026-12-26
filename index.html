@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BioForge — Computational Biology & Genomics Workbench</title>
   <meta name="description" content="Browser-based bioinformatics utilities: Multi-FASTA analyzer, 6-frame translator, PCR primer thermodynamics, DESeq2 volcano plotter, pairwise alignment, and restriction mapping." />
+  <meta property="og:title" content="BioForge – Computational Biology & Genomics Workbench" />
+  <meta property="og:description" content="Client-side bioinformatics workbench with 8 sequence & expression analysis modules and 80 verified diagnostic tests." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23059669'/><text x='16' y='22' font-family='sans-serif' font-weight='bold' font-size='15' fill='white' text-anchor='middle'>BF</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -524,6 +528,10 @@ const _apiCache = {};
       const card = document.getElementById('geneCard');
       const btn = document.getElementById('geneFetchBtn');
       if (!sym) return alert("Enter a gene symbol (e.g., TP53, PKM, ECT2).");
+      if (/^GENE_\d+$/i.test(sym)) {
+        card.classList.add('hidden');
+        return (status.innerText = `Synthetic demo ID (${sym}) — click a named gene (e.g., GATA4, CPT1B) or upload real DEGs.`);
+      }
       const key = "gene_" + sym;
       const cached = _apiCache[key] || sessionStorage.getItem(key);
       if (cached) {
@@ -582,6 +590,9 @@ const _apiCache = {};
     }
 
     function runFastaTool() {
+      const rawLen = (fastaInput.value || "").length;
+      if (rawLen > 5000000) return alert(`Input too large (${(rawLen / 1e6).toFixed(1)} MB). Max browser limit is 5.0 MB.`);
+      if (rawLen > 1500000 && !confirm(`Large FASTA input (${(rawLen / 1e6).toFixed(2)} MB) may take a few seconds to render in the browser. Continue?`)) return;
       const res = computeFastaAnalysis(fastaInput.value, fastaOp.value);
       if (!res) return alert("Please enter valid FASTA sequence.");
       let html = `<table class="w-full text-xs border border-slate-200 rounded-md overflow-hidden"><thead class="bg-slate-800 text-white"><tr><th class="p-2.5 text-left font-semibold">Record Header</th><th class="p-2.5 font-semibold">Length (bp)</th><th class="p-2.5 font-semibold">GC %</th><th class="p-2.5 font-semibold">AT/U %</th><th class="p-2.5 font-semibold">dsDNA MW (kDa)</th></tr></thead><tbody>`;
