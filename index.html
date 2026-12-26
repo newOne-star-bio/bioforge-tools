@@ -281,6 +281,14 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
         <div class="relative border border-slate-200 rounded-md p-2 bg-white flex justify-center overflow-x-auto">
           <canvas id="volcanoCanvas" width="760" height="470" class="max-w-full h-auto cursor-crosshair"></canvas>
           <div id="volcanoTooltip" class="hidden absolute pointer-events-none bg-slate-900 text-white font-mono text-[11px] px-2.5 py-1 rounded shadow"></div>
+        </div><div class="bg-slate-50 p-3 rounded-md border border-slate-200 space-y-2">
+          <div class="flex flex-wrap gap-2 items-center">
+            <span class="text-xs font-semibold text-slate-700">Live Gene Annotation (MyGene.info):</span>
+            <input type="text" id="geneQueryInput" placeholder="e.g. TP53, PKM, ECT2" class="px-2.5 py-1 rounded border border-slate-300 font-mono text-xs bg-white w-44" />
+            <button id="geneFetchBtn" onclick="lookupGeneInfo()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-3 py-1 rounded text-xs transition">Lookup Gene</button>
+            <span id="geneStatus" class="text-[11px] font-mono text-slate-500"></span>
+          </div>
+          <div id="geneCard" class="hidden bg-white p-3 rounded border border-slate-200 text-xs text-slate-700 space-y-1"></div>
         </div>
       </section>
 
@@ -492,6 +500,35 @@ async function fetchNcbiFasta() {
         runFastaTool();
       } catch (err) {
         status.innerText = "Error: Invalid ID or network issue.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+    async function lookupGeneInfo(symbolOverride) {
+      const input = document.getElementById('geneQueryInput');
+      if (symbolOverride) input.value = symbolOverride;
+      const sym = (input.value || "").trim();
+      const status = document.getElementById('geneStatus');
+      const card = document.getElementById('geneCard');
+      const btn = document.getElementById('geneFetchBtn');
+      if (!sym) return alert("Enter a gene symbol (e.g., TP53, PKM, ECT2).");
+      btn.disabled = true;
+      status.innerText = "Querying MyGene.info...";
+      try {
+        const url = `https://mygene.info/v3/query?q=symbol:${encodeURIComponent(sym)}&species=human,mouse,zebrafish&fields=symbol,name,taxid,genomic_pos.chr,summary&size=1`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const hit = data.hits && data.hits[0];
+        if (!hit) throw new Error("Gene not found");
+        const spMap = { 9606: "Homo sapiens", 10090: "Mus musculus", 7955: "Danio rerio" };
+        const org = spMap[hit.taxid] || `TaxID ${hit.taxid || "N/A"}`;
+        const chr = hit.genomic_pos ? (Array.isArray(hit.genomic_pos) ? hit.genomic_pos[0].chr : hit.genomic_pos.chr) : "N/A";
+        card.innerHTML = `<div class="font-bold text-slate-900">${hit.symbol} — ${hit.name || "N/A"} <span class="font-normal text-slate-500">(${org}, Chr ${chr})</span></div><p class="text-slate-600 leading-relaxed">${hit.summary || "No functional summary available in MyGene.info."}</p>`;
+        card.classList.remove('hidden');
+        status.innerText = `Loaded ${hit.symbol}`;
+      } catch (err) {
+        card.classList.add('hidden');
+        status.innerText = "Gene not found or network error.";
       } finally {
         btn.disabled = false;
       }
