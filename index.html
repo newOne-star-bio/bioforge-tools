@@ -282,17 +282,22 @@ ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAA..." class="w-full p
           </div>
         </div>
 
-        <div class="relative border border-slate-200 rounded-md p-2 bg-white flex justify-center overflow-x-auto">
-          <canvas id="volcanoCanvas" width="760" height="470" class="max-w-full h-auto cursor-crosshair"></canvas>
-          <div id="volcanoTooltip" class="hidden absolute pointer-events-none bg-slate-900 text-white font-mono text-[11px] px-2.5 py-1 rounded shadow"></div>
-        </div><div class="bg-slate-50 p-3 rounded-md border border-slate-200 space-y-2">
-          <div class="flex flex-wrap gap-2 items-center">
-            <span class="text-xs font-semibold text-slate-700">Live Gene Annotation (MyGene.info):</span>
-            <input type="text" id="geneQueryInput" placeholder="e.g. TP53, PKM, ECT2" class="px-2.5 py-1 rounded border border-slate-300 font-mono text-xs bg-white w-44" />
-            <button id="geneFetchBtn" onclick="lookupGeneInfo()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-3 py-1 rounded text-xs transition">Lookup Gene</button>
-            <span id="geneStatus" class="text-[11px] font-mono text-slate-500"></span>
-          </div>
-          <div id="geneCard" class="hidden bg-white p-3 rounded border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+      <div class="lg:col-span-2 relative border border-slate-200 rounded-md p-2 bg-white flex justify-center overflow-x-auto">
+        <canvas id="volcanoCanvas" width="760" height="470" class="max-w-full h-auto cursor-crosshair"></canvas>
+        <div id="volcanoTooltip" class="hidden absolute pointer-events-none bg-slate-900 text-white font-mono text-[11px] px-2.5 py-1 rounded shadow"></div>
+      </div>
+      <div class="bg-slate-50 p-3.5 rounded-md border border-slate-200 space-y-2.5">
+        <div class="text-xs font-semibold text-slate-800">Live Gene Annotation (MyGene.info)</div>
+        <p class="text-[11px] text-slate-500">Click any dot on the plot or search a gene symbol below:</p>
+        <div class="flex gap-1.5">
+          <input type="text" id="geneQueryInput" placeholder="e.g. GATA4, MB, TP53" class="flex-1 min-w-0 px-2.5 py-1.5 rounded border border-slate-300 font-mono text-xs bg-white" />
+          <button id="geneFetchBtn" onclick="lookupGeneInfo()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-3 py-1.5 rounded text-xs transition">Lookup</button>
+        </div>
+        <div id="geneStatus" class="text-[11px] font-mono text-slate-500"></div>
+        <div id="geneCard" class="hidden bg-white p-3 rounded border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+      </div>
+    </div>
         </div>
       </section>
 
@@ -1214,6 +1219,16 @@ volcanoCanvas.addEventListener('click', (e) => {
 
       qaSuiteOutput.innerHTML = `<div class="p-3 rounded bg-slate-800 text-emerald-300 font-mono font-bold mb-2">SUMMARY: ${totalPass}/${totalRun} AUTOMATED TESTS PASSED</div>` + html;
     }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const sec = btn.closest('section');
+    if (!sec || sec.id === 'tool-volcano') return;
+    setTimeout(() => {
+      const out = Array.from(sec.querySelectorAll('[id$="Table"], [id$="Output"], [id$="List"], [id$="Map"], [id$="Result"]')).find(el => !el.classList.contains('hidden') && el.innerHTML.trim() !== '');
+      if (out) out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  });
   </script>
 </body>
 </html>
